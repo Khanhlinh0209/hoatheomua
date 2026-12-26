@@ -21,7 +21,10 @@
 .analysis-source { color: var(--muted); font-size: .8rem; margin: 1rem 0 0; }
 .flower-analysis-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .flower-analysis-section[aria-labelledby="flower-rules-title"], .flower-analysis-section[aria-labelledby="greeting-rules-title"] { border-top: 0; }
-.flower-analysis-section h4 { font: 400 1.3rem/1.4 var(--serif); margin: 0 0 .9rem; }
+.flower-analysis-section h4, #requirements .requirement-title {
+  font: 400 1.3rem/1.4 var(--serif);
+}
+.flower-analysis-section h4 { margin: 0 0 .9rem; }
 .flower-analysis-section > p { font-size: .9rem; }
 .flower-process { margin: 1.5rem 0; padding: 1.25rem; background: var(--white); }
 .flower-process figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: 1.25rem; font-size: .9rem; }
@@ -394,12 +397,38 @@ html[lang] .experience-hero .hero-subtitle {
 .solution-tab-panel { margin-top: 1.5rem; min-width: 0; }
 .solution-tab-panel:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 4px; }
 .solution-tab-panel .implemented-screenshots { grid-template-columns: minmax(0, 1fr); }
-#requirements .problem-tabs button { border-color: rgba(255,255,255,.3); color: var(--white); }
-#requirements .problem-tabs button:hover { background: rgba(255,255,255,.1); }
-#requirements .problem-tabs button[aria-selected="true"] { background: var(--white); border-color: var(--white); color: var(--ink); }
+#requirements .problem-tabs button {
+  background: var(--paper, #f0ede7);
+  border-color: #d3d0c9;
+  color: var(--ink);
+  font-size: .875rem;
+}
+#requirements .problem-tabs button:last-child { background: #d8e2d8; }
+#requirements .problem-tabs button:hover { border-color: var(--ai-accent); }
+#requirements .problem-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--white);
+  color: var(--white);
+}
 #requirements .requirement-group { margin-top: 1.5rem; }
 #requirements [role="tabpanel"]:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 4px; }
 #analysis [role="tabpanel"]:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 4px; }
+
+#requirements .requirements-intro { color: rgba(255,255,255,.7); margin: 1.5rem 0; }
+#requirements .requirement-card { padding: 1.5rem 0 1.75rem; max-width: 76ch; overflow-wrap: anywhere; }
+#requirements .requirement-card-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+#requirements .requirement-title { margin: 0; font-size: 1.25rem; }
+#requirements .requirement-id { font: 600 .625rem/1.6 var(--sans); letter-spacing: .06em; }
+#requirements .requirement-statement { color: rgba(255,255,255,.8); font: 400 .875rem/1.6 var(--sans); margin: .8rem 0 1rem; }
+#requirements .requirement-trigger { display: inline-flex; width: auto; align-items: center; gap: .65rem; padding: .5rem .75rem; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; font: 600 .875rem/1.6 var(--sans); }
+#requirements .requirement-trigger:hover { background: rgba(255,255,255,.08); }
+#requirements .requirement-trigger:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 4px; }
+#requirements .criteria-count, #requirements .acceptance-criterion h5 code { color: var(--gold); }
+#requirements .requirement-panel { padding: 1.5rem 0 0; }
+#requirements .acceptance-criterion h5 { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 .5rem; font-size: .875rem; }
+#requirements .scenario-clauses { list-style: none; padding: 0; margin: 0; }
+#requirements .scenario-clauses li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .5rem; color: rgba(255,255,255,.76); font: 400 .875rem/1.6 var(--sans); }
+#requirements .scenario-clauses strong { color: var(--white); }
 .problem-tabs { display: flex; gap: .5rem; flex-wrap: wrap; padding-bottom: 1rem; }
 .problem-tabs button { flex: 1 1 180px; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: .35rem; background: transparent; color: var(--muted); font: 600 .85rem/1.6 var(--sans); text-align: center; cursor: pointer; transition: background .15s, color .15s; }
 .problem-tabs button:hover { background: var(--ai-soft); color: var(--ink); }

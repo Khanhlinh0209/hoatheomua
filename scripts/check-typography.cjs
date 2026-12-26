@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
       await page.setViewportSize({ width, height: 1000 });
       await page.screenshot({ path: path.join(output, `vietnamese-${width}.png`) });
       const { root: dom } = await cdp.send('DOM.getDocument');
-      for (const selector of ['.hero h1', '.hero-details dd', '.section-heading h2', '.requirement-title']) {
+      for (const selector of ['.hero h1', '.hero-details dd', '.section-heading .eyebrow', '.panel-title h3']) {
         const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: dom.nodeId, selector });
         const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
         console.log(`${width}px ${selector}: ${fonts.map((font) => `${font.familyName} (${font.isCustomFont ? 'bundled' : 'system'}, ${font.glyphCount} glyphs)`).join(', ')}`);

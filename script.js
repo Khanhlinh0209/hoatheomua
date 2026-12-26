@@ -1,2065 +1,1231 @@
-// Replace placeholder values in this single data structure with approved project records.
-const requirementGroups = [
+// Selected requirement specification samples. Vietnamese is the canonical source.
+const requirementStories = [
   {
-    group: 'ai',
-    "title": "AI Flower Image Generation User Stories",
-    "epic": "EPIC — AI Flower Customization & Preview",
-    "scope": "Project: HoaTheoMua · Workstream A: AI flower customization and image generation · F01 — Initialize requests · F02 — Generate AI images · F03 — Manage results",
-    "source": "Source: STORY-030, STORY-033, STORY-034, STORY-040 in Document First V2.",
-    "notice": "Draft — approval not confirmed. US-A01 to US-A10 are a proposed portfolio decomposition, not the original approved User Story IDs. Acceptance criteria are restructured from the source document.",
-    "summary": "3 functional groups · 10 proposed User Stories · 54 restructured acceptance criteria · Business Rules reference the original BR IDs in Document First V2.",
-    "purpose": "Purpose: Demonstrate User Story Splitting, Requirements Analysis, Acceptance Criteria Definition and Business Rule Traceability in a BA portfolio.",
-    "items": [
+    "id": "AI-US-001",
+    "title": {
+      "en": "Initialize Flower Customization Request",
+      "vi": "Khởi tạo mẫu hoa"
+    },
+    "statement": {
+      "en": "As a signed-in customer, I want to initialize a flower customization request from a selected Combo and configure options such as Size, bouquet style, Mockup, wrapping paper, and ribbon, so that all inputs are saved as the basis for later AI flower design generation.",
+      "vi": "Là một khách hàng đã đăng nhập, tôi muốn khởi tạo yêu cầu tạo mẫu hoa từ một Combo đã chọn và cấu hình các lựa chọn như Size, kiểu bó, Mockup, giấy gói, ruy băng, để lưu lại đầy đủ đầu vào làm cơ sở cho AI tạo mẫu hoa sau này."
+    },
+    "acceptanceCriteria": [
       {
-        "id": "US-A01",
-        "featureGroup": "F01 — Initialize a flower design request",
-        "title": "Start a request from an existing flower Combo",
-        "source": "Source: STORY-030",
-        "story": "As a signed-in customer, I want to select an existing flower Combo to start a flower design request, so that I can use its information as the basis for customizing a design to my preferences.",
-        "criteria": [
+        "id": "AC-001",
+        "given": {
+          "en": "The customer has selected a Size.",
+          "vi": "Khách hàng đã chọn một Size."
+        },
+        "when": {
+          "en": "The system loads the Combo configuration for the Size.",
+          "vi": "Hệ thống tải cấu hình Combo theo Size."
+        },
+        "then": {
+          "en": "The system must display the valid Combo configuration options configured by the store.",
+          "vi": "Hệ thống phải hiển thị các lựa chọn cấu hình Combo hợp lệ theo cấu hình của cửa hàng."
+        },
+        "and": [
           {
-            "title": "AC-01 — Start from a Combo",
-            "given": "Given the customer is signed in and viewing the flower Combo list.",
-            "when": "When the customer selects “Create flower design” on a Combo.",
-            "then": "Then the system opens the initialization form and records the selected Combo as the source Combo."
-          },
-          {
-            "title": "AC-02 — Display Combo information",
-            "given": "Given the customer has selected a source Combo.",
-            "when": "When the initialization form is displayed.",
-            "then": "Then the system displays the Combo image, name, description, material components and price from Core Database."
-          },
-          {
-            "title": "AC-03 — Enter the request name",
-            "given": "Given the customer is entering a request name.",
-            "when": "When the customer selects “Next”.",
-            "then": "Then the system trims leading and trailing whitespace and only allows continuation if the name contains 1–100 characters."
-          },
-          {
-            "title": "AC-04 — Validate source data",
-            "given": "Given the source Combo is no longer available.",
-            "when": "When the system validates the initialization data.",
-            "then": "Then the system prevents continuation with an invalid Combo."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-068",
-            "text": "The request name must contain 1–100 characters after trimming leading and trailing whitespace."
-          },
-          {
-            "id": "BR-069",
-            "text": "The request name is required."
-          },
-          {
-            "id": "BR-079",
-            "text": "The Combo must be retrieved and validated from Core Database."
-          },
-          {
-            "id": "BR-070",
-            "text": "The request must record the original source Combo."
+            "en": "Options may include increasing the quantity of the source flower combo or combining one or more other Combos.",
+            "vi": "Các lựa chọn có thể gồm tăng số lượng Combo nguồn hoặc kết hợp thêm một hay nhiều Combo khác."
           }
         ]
       },
       {
-        "id": "US-A02",
-        "featureGroup": "F01 — Initialize a flower design request",
-        "title": "Select a Size and configure Combos by Size",
-        "source": "Source: STORY-030",
-        "story": "As a customer initializing a flower design request, I want to select a Size and its Combo configuration, so that I can determine the flower components and quantities for my desired bouquet size.",
-        "criteria": [
+        "id": "AC-002",
+        "given": {
+          "en": "The customer has selected a Size configured to allow an increase in the source flower combo quantity.",
+          "vi": "Khách hàng đã chọn một Size có cấu hình cho phép tăng số lượng Combo nguồn."
+        },
+        "when": {
+          "en": "The customer selects the option to increase the source flower combo quantity.",
+          "vi": "Khách hàng chọn phương án tăng số lượng Combo nguồn."
+        },
+        "then": {
+          "en": "The system must record the source flower combo and the corresponding quantity according to the Size configuration.",
+          "vi": "Hệ thống phải ghi nhận Combo nguồn và số lượng tương ứng theo cấu hình Size."
+        },
+        "and": [
           {
-            "title": "AC-01 — Select a Size",
-            "given": "Given the customer has entered valid initialization information.",
-            "when": "When the customer reaches the Size selection step.",
-            "then": "Then the system displays available Sizes and allows only one Size to be selected."
-          },
-          {
-            "title": "AC-02 — Display configurations by Size",
-            "given": "Given the customer has selected a Size.",
-            "when": "When the system loads configuration data.",
-            "then": "Then the system displays the Combo configuration options permitted by the shop."
-          },
-          {
-            "title": "AC-03 — Increase the source Combo quantity",
-            "given": "Given the Size allows an increase in source Combo quantity.",
-            "when": "When the customer selects the option to increase Combos.",
-            "then": "Then the system records the source Combo quantity within configured limits."
-          },
-          {
-            "title": "AC-04 — Combine other Combos",
-            "given": "Given the Size allows combining other Combos.",
-            "when": "When the customer selects a combination option.",
-            "then": "Then the system only permits Combos and quantities within the configured scope."
-          },
-          {
-            "title": "AC-05 — Record the configuration",
-            "given": "Given the customer has selected a valid option.",
-            "when": "When the customer continues customizing.",
-            "then": "Then the system records the Size and one selected Combo configuration."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-267",
-            "text": "The customer must select a valid Size."
-          },
-          {
-            "id": "BR-268",
-            "text": "The Combo configuration must follow the shop configuration for the selected Size."
-          },
-          {
-            "id": "BR-070",
-            "text": "Record the source Combo and the Combo configuration by Size."
-          },
-          {
-            "id": "BR-071",
-            "text": "Each request stores only one Combo configuration by Size at a time."
+            "en": "The source flower combo quantity must not exceed the limit configured by the store for the selected Size.",
+            "vi": "Số lượng Combo nguồn không được vượt quá cấu hình mà cửa hàng cho phép đối với Size đã chọn."
           }
         ]
       },
       {
-        "id": "US-A03",
-        "featureGroup": "F01 — Initialize a flower design request",
-        "title": "Customize bouquet style and Mockup",
-        "source": "Source: STORY-030",
-        "story": "As a customer customizing a flower design, I want to select a bouquet style and Mockup that match my preferences, so that I can guide the shape and composition of the AI-generated flower image.",
-        "criteria": [
+        "id": "AC-003",
+        "given": {
+          "en": "The customer has selected a Size configured to allow other Combos to be combined.",
+          "vi": "Khách hàng đã chọn một Size có cấu hình cho phép kết hợp Combo khác."
+        },
+        "when": {
+          "en": "The customer selects the option to combine other Combos.",
+          "vi": "Khách hàng chọn phương án kết hợp Combo khác."
+        },
+        "then": {
+          "en": "The system must allow the customer to select a Combo from the list configured by the store for that Size.",
+          "vi": "Hệ thống phải cho phép khách hàng chọn Combo kết hợp trong danh sách được cửa hàng cấu hình cho Size đó."
+        },
+        "and": [
           {
-            "title": "AC-01 — Display bouquet styles",
-            "given": "Given the customer has configured Combos by Size.",
-            "when": "When the customer reaches the bouquet style selection step.",
-            "then": "Then the system displays bouquet styles with images."
-          },
-          {
-            "title": "AC-02 — Select a bouquet style",
-            "given": "Given the bouquet style list is displayed.",
-            "when": "When the customer selects a bouquet style.",
-            "then": "Then the system records exactly one valid bouquet style."
-          },
-          {
-            "title": "AC-03 — Display Mockups",
-            "given": "Given the customer reaches the Mockup selection step.",
-            "when": "When the system loads the list.",
-            "then": "Then only available Mockups from Core Database are displayed."
-          },
-          {
-            "title": "AC-04 — Select a Mockup",
-            "given": "Given the Mockup list is displayed.",
-            "when": "When the customer selects a Mockup.",
-            "then": "Then the system records exactly one Mockup."
-          },
-          {
-            "title": "AC-05 — Require a Mockup",
-            "given": "Given the customer has not selected a Mockup.",
-            "when": "When the customer attempts to complete the request.",
-            "then": "Then the system refuses to create the request and asks for a valid Mockup."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-269",
-            "text": "The customer must select a valid bouquet style."
-          },
-          {
-            "id": "BR-076",
-            "text": "Only available Mockups from Core Database are displayed."
-          },
-          {
-            "id": "BR-077",
-            "text": "Each request is linked to only one Mockup."
-          },
-          {
-            "id": "BR-078",
-            "text": "A Mockup is required to complete the request."
-          },
-          {
-            "id": "BR-026",
-            "text": "The Mockup provides a reference for AI shape, composition or context."
+            "en": "The number of combined Combos must not exceed the limit configured by the store for the selected Size.",
+            "vi": "Số lượng Combo được kết hợp không được vượt quá giới hạn mà cửa hàng cấu hình cho Size đã chọn."
           }
         ]
       },
       {
-        "id": "US-A04",
-        "featureGroup": "F01 — Initialize a flower design request",
-        "title": "Customize wrapping paper and ribbon",
-        "source": "Source: STORY-030",
-        "story": "As a customer customizing a flower design, I want to select wrapping paper and ribbon, so that I can personalize the outer decoration of the bouquet to my preferences.",
-        "criteria": [
+        "id": "AC-004",
+        "given": {
+          "en": "The customer has entered all valid information and selected the Size, Combo configuration for the Size, bouquet style, Mockup, wrapping paper, and ribbon.",
+          "vi": "Khách hàng đã nhập đầy đủ thông tin hợp lệ và đã chọn Size, cấu hình Combo theo Size, kiểu bó, Mockup, giấy gói và ruy băng."
+        },
+        "when": {
+          "en": "The customer selects “Complete”.",
+          "vi": "Khách hàng chọn “Hoàn thành”."
+        },
+        "then": {
+          "en": "The system must recheck the availability of all selected data.",
+          "vi": "Hệ thống phải kiểm tra lại trạng thái khả dụng của toàn bộ dữ liệu đã chọn."
+        },
+        "and": [
           {
-            "title": "AC-01 — Display wrapping paper",
-            "given": "Given the customer is at the wrapping paper selection step.",
-            "when": "When the system loads the data.",
-            "then": "Then the system displays available wrapping papers."
-          },
-          {
-            "title": "AC-02 — Select wrapping paper",
-            "given": "Given the wrapping paper list is displayed.",
-            "when": "When the customer selects wrapping paper.",
-            "then": "Then the system records exactly one valid wrapping paper."
-          },
-          {
-            "title": "AC-03 — Display ribbons",
-            "given": "Given the customer is at the ribbon selection step.",
-            "when": "When the system loads the data.",
-            "then": "Then the system displays available ribbons."
-          },
-          {
-            "title": "AC-04 — Select a ribbon",
-            "given": "Given the ribbon list is displayed.",
-            "when": "When the customer selects a ribbon.",
-            "then": "Then the system records exactly one valid ribbon."
-          },
-          {
-            "title": "AC-05 — Validate selections",
-            "given": "Given the customer has not selected both valid wrapping paper and ribbon.",
-            "when": "When the customer attempts to complete the request.",
-            "then": "Then the system prevents request creation."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-270",
-            "text": "The customer must select a valid wrapping paper."
-          },
-          {
-            "id": "BR-271",
-            "text": "The customer must select a valid ribbon."
-          },
-          {
-            "id": "BR-024",
-            "text": "Wrapping paper and ribbon are AI inputs in the defined priority order."
+            "en": "If any data is no longer available, the system must not create the flower customization request.",
+            "vi": "Nếu có dữ liệu không còn khả dụng, hệ thống không được tạo yêu cầu tạo mẫu hoa."
           }
         ]
       },
       {
-        "id": "US-A05",
-        "featureGroup": "F01 — Initialize a flower design request",
-        "title": "Save a flower design request as a Draft",
-        "source": "Source: STORY-030",
-        "story": "As a customer who has completed a flower configuration, I want to save the flower design request as a Draft, so that I can preserve my customizations before actively requesting an AI image.",
-        "criteria": [
-          {
-            "title": "AC-01 — Validate before saving",
-            "given": "Given the customer has configured a flower design.",
-            "when": "When the customer selects “Complete”.",
-            "then": "Then the system revalidates the data and availability of the selections."
-          },
-          {
-            "title": "AC-02 — Save the request",
-            "given": "Given all data is valid.",
-            "when": "When the customer completes the form.",
-            "then": "Then the system creates a new request linked to the customer account."
-          },
-          {
-            "title": "AC-03 — Initial status",
-            "given": "Given the request has been saved successfully.",
-            "when": "When the system initializes its status.",
-            "then": "Then the request has the status “Draft”."
-          },
-          {
-            "title": "AC-04 — Do not call AI automatically",
-            "given": "Given a Draft request has just been saved.",
-            "when": "When the system displays Request Details.",
-            "then": "Then no AI Job has been created and AI Service has not been called automatically."
-          },
-          {
-            "title": "AC-05 — View request details",
-            "given": "Given the request has been saved successfully.",
-            "when": "When Request Details is opened.",
-            "then": "Then the system displays the saved configuration and the “Generate flower design with AI” function."
-          },
-          {
-            "title": "AC-06 — Do not save invalid data",
-            "given": "Given a configuration component is no longer available.",
-            "when": "When the customer selects “Complete”.",
-            "then": "Then the system does not create a new request."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-080",
-            "text": "New requests have an initial status of Draft."
-          },
-          {
-            "id": "BR-072",
-            "text": "Each request belongs to a specific customer."
-          },
-          {
-            "id": "BR-070",
-            "text": "Save the source Combo and the Combo configuration by Size."
-          },
-          {
-            "id": "BR-071",
-            "text": "Each request stores only one Combo configuration by Size."
-          }
-        ]
-      },
-      {
-        "id": "US-A06",
-        "featureGroup": "F02 — Generate flower design images with AI",
-        "title": "Generate a flower design image with AI",
-        "source": "Source: STORY-033",
-        "story": "As a customer with a valid flower design request, I want AI to generate an image from my selected configuration, so that I can visualize the design before deciding to place an order.",
-        "criteria": [
-          {
-            "title": "AC-01 — Initialize AI generation",
-            "given": "Given the customer is viewing a valid request.",
-            "when": "When the customer selects “Generate AI bouquet now”.",
-            "then": "Then the system checks ownership, data, availability and quota."
-          },
-          {
-            "title": "AC-02 — Check quota",
-            "given": "Given the customer has no AI quota remaining.",
-            "when": "When the customer requests image generation.",
-            "then": "Then the system does not create a new Job or deduct quota."
-          },
-          {
-            "title": "AC-03 — Create an AI Job",
-            "given": "Given the request is valid and quota remains.",
-            "when": "When the system accepts the request.",
-            "then": "Then the system creates one AI Job, saves a data snapshot and records one AI usage."
-          },
-          {
-            "title": "AC-04 — AI input data",
-            "given": "Given the request data is complete.",
-            "when": "When the system builds the AI input.",
-            "then": "Then the system uses the source Combo, Combo configuration by Size, Size, bouquet style, Mockup, wrapping paper and ribbon."
-          },
-          {
-            "title": "AC-05 — Save the output image",
-            "given": "Given the AI Job is processing.",
-            "when": "When AI returns a valid image.",
-            "then": "Then the system adds the logo, saves one image, creates one History item and updates the status to “Generated”."
-          },
-          {
-            "title": "AC-06 — Handle failure",
-            "given": "Given the AI Job has been accepted.",
-            "when": "When AI fails to generate a valid image.",
-            "then": "Then the system retries at most twice; if it still fails, it refunds one AI usage and creates no History item."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-020",
-            "text": "Only valid requests owned by the current customer with remaining quota may generate images."
-          },
-          {
-            "id": "BR-021",
-            "text": "A maximum of 3 AI image generations per day per customer."
-          },
-          {
-            "id": "BR-022",
-            "text": "Each valid request uses one allowance; failed Jobs receive a refund."
-          },
-          {
-            "id": "BR-023",
-            "text": "AI uses the current request data."
-          },
-          {
-            "id": "BR-024",
-            "text": "Priority: Combo configuration by Size → Size → Bouquet style → Mockup → Wrapping paper and ribbon."
-          },
-          {
-            "id": "BR-025",
-            "text": "AI attempts to represent the correct flower components and quantities; the image is illustrative only."
-          },
-          {
-            "id": "BR-027",
-            "text": "Each successful generation produces one image."
-          }
-        ]
-      },
-      {
-        "id": "US-A07",
-        "featureGroup": "F02 — Generate flower design images with AI",
-        "title": "Track AI image generation status",
-        "source": "Source: STORY-033",
-        "story": "As a customer using AI flower design generation, I want to track processing status, so that I know whether an image is being generated, is complete or has encountered an error.",
-        "criteria": [
-          {
-            "title": "AC-01 — Processing status",
-            "given": "Given the AI generation request has been accepted.",
-            "when": "When the AI Job starts.",
-            "then": "Then the Job status is updated to “Generating”."
-          },
-          {
-            "title": "AC-02 — Prevent duplicate Jobs",
-            "given": "Given the request already has a “Generating” Job.",
-            "when": "When the customer submits another request.",
-            "then": "Then the system does not create a new Job or deduct additional quota."
-          },
-          {
-            "title": "AC-03 — Continue after leaving the page",
-            "given": "Given the AI Job is running.",
-            "when": "When the customer reloads or leaves the page.",
-            "then": "Then the Job continues processing."
-          },
-          {
-            "title": "AC-04 — Display status on return",
-            "given": "Given the customer returns to the screen.",
-            "when": "When the system loads the Job status.",
-            "then": "Then the current status or final result is displayed."
-          },
-          {
-            "title": "AC-05 — Update the final status",
-            "given": "Given the AI Job has ended.",
-            "when": "When the system determines the result.",
-            "then": "Then the Job displays “Generated” on success or “Error” on failure."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-028",
-            "text": "Each AI Job must have a status reflecting processing progress."
-          },
-          {
-            "id": "BR-029",
-            "text": "A request may have at most one running AI Job."
-          },
-          {
-            "id": "BR-030",
-            "text": "The Job continues running when the customer leaves the page."
-          },
-          {
-            "id": "BR-022",
-            "text": "Rejected requests do not deduct additional AI usage."
-          }
-        ]
-      },
-      {
-        "id": "US-A08",
-        "featureGroup": "F02 — Generate flower design images with AI",
-        "title": "Regenerate an AI flower design image",
-        "source": "Source: STORY-033",
-        "story": "As a customer who has successfully generated an AI flower design image, I want to regenerate an image from the current request, so that I have more options before deciding to place an order.",
-        "criteria": [
-          {
-            "title": "AC-01 — Display Regenerate",
-            "given": "Given the request has a successful AI result.",
-            "when": "When the customer views the result.",
-            "then": "Then the system displays “Regenerate”."
-          },
-          {
-            "title": "AC-02 — Check conditions",
-            "given": "Given the customer selects “Regenerate”.",
-            "when": "When the system receives the request.",
-            "then": "Then the system checks ownership, source data, quota and Job status."
-          },
-          {
-            "title": "AC-03 — Create a new result",
-            "given": "Given the regeneration request is valid.",
-            "when": "When AI successfully generates an image.",
-            "then": "Then the system saves a new image and creates a new History item."
-          },
-          {
-            "title": "AC-04 — Preserve previous results",
-            "given": "Given the request has previous images.",
-            "when": "When the system saves the new image.",
-            "then": "Then previous results are not overwritten or deleted."
-          },
-          {
-            "title": "AC-05 — Handle failure",
-            "given": "Given the regeneration request has been accepted.",
-            "when": "When the Job fails after retries.",
-            "then": "Then the system refunds one AI usage and creates no History item."
-          },
-          {
-            "title": "AC-06 — Quota exhausted",
-            "given": "Given the customer has no AI quota remaining.",
-            "when": "When the results screen is displayed.",
-            "then": "Then the “Regenerate” button is disabled and a message is displayed."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-020",
-            "text": "AI generation requests must be valid and have remaining quota."
-          },
-          {
-            "id": "BR-021",
-            "text": "A maximum of 3 generations per day."
-          },
-          {
-            "id": "BR-022",
-            "text": "Regeneration is a new generation and uses one AI allowance."
-          },
-          {
-            "id": "BR-029",
-            "text": "Multiple simultaneous Jobs for the same request are not allowed."
-          },
-          {
-            "id": "BR-031",
-            "text": "Each successful result is saved separately in history."
-          }
-        ]
-      },
-      {
-        "id": "US-A09",
-        "featureGroup": "F03 — View and manage AI results",
-        "title": "View and manage AI result history",
-        "source": "Source: STORY-040",
-        "story": "As a customer who has initialized flower design requests, I want to view my requests and their AI image histories, so that I can track, revisit and continue using my generated flower designs.",
-        "criteria": [
-          {
-            "title": "AC-01 — View the request list",
-            "given": "Given the customer is signed in.",
-            "when": "When the customer opens “Flower design requests”.",
-            "then": "Then the system displays all requests owned by the account, including requests without a successful generation."
-          },
-          {
-            "title": "AC-02 — Request information",
-            "given": "Given a request may or may not have an AI Job.",
-            "when": "When the list is displayed.",
-            "then": "Then each request displays its latest Job status and the number of results with valid images."
-          },
-          {
-            "title": "AC-03 — View history",
-            "given": "Given a request has multiple AI images.",
-            "when": "When the customer opens its details.",
-            "then": "Then the system displays results belonging to that request, newest first."
-          },
-          {
-            "title": "AC-04 — Sorting",
-            "given": "Given there are multiple requests.",
-            "when": "When the list is loaded.",
-            "then": "Then the system sorts by the most recent generation, or by creation date if no generation exists."
-          },
-          {
-            "title": "AC-05 — Access rights",
-            "given": "Given a request or result belongs to another customer.",
-            "when": "When it is accessed by ID or URL.",
-            "then": "Then the system refuses access and returns no data or images."
-          },
-          {
-            "title": "AC-06 — Missing image file",
-            "given": "Given a History item exists but its file is unavailable.",
-            "when": "When the customer views history.",
-            "then": "Then the system retains the record, displays “Image no longer available” and does not break the entire list."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-095",
-            "text": "Each request is a separate group containing AI results."
-          },
-          {
-            "id": "BR-096",
-            "text": "All requests belonging to the customer are displayed."
-          },
-          {
-            "id": "BR-097",
-            "text": "Only generations with a valid output image create a History item."
-          },
-          {
-            "id": "BR-098",
-            "text": "The list is sorted newest first according to the sorting rule."
-          },
-          {
-            "id": "BR-099",
-            "text": "Missing or corrupted image files do not delete History records."
-          },
-          {
-            "id": "BR-100",
-            "text": "Customers may only view their own data."
-          }
-        ]
-      },
-      {
-        "id": "US-A10",
-        "featureGroup": "F03 — View and manage AI results",
-        "title": "Download a flower design image",
-        "source": "Source: STORY-034",
-        "story": "As a customer who has successfully generated an AI flower design image, I want to download the image to my device, so that I can save, reference or share the generated design.",
-        "criteria": [
-          {
-            "title": "AC-01 — Display Download",
-            "given": "Given the customer is viewing a valid AI result.",
-            "when": "When the results screen is displayed.",
-            "then": "Then the system displays a “Download” button."
-          },
-          {
-            "title": "AC-02 — Check ownership",
-            "given": "Given the customer selects image download.",
-            "when": "When the system processes the request.",
-            "then": "Then download is allowed only if the result belongs to the current customer."
-          },
-          {
-            "title": "AC-03 — Format and quality",
-            "given": "Given the image is ready.",
-            "when": "When the customer downloads it.",
-            "then": "Then the system provides a PNG file at the original resolution and quality, using the official image with the logo."
-          },
-          {
-            "title": "AC-04 — Download from History",
-            "given": "Given the customer has multiple successful results.",
-            "when": "When the customer selects an older image from history.",
-            "then": "Then download is allowed if the file is still available."
-          },
-          {
-            "title": "AC-05 — No quota impact",
-            "given": "Given the customer downloads an existing generated image.",
-            "when": "When the system provides the file.",
-            "then": "Then AI is not called again and no AI allowance is deducted."
-          },
-          {
-            "title": "AC-06 — Unavailable file",
-            "given": "Given the image is still generating or the file no longer exists.",
-            "when": "When the customer requests a download.",
-            "then": "Then the system does not provide the file and displays an appropriate message."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-058",
-            "text": "Only results that are ready, exist and belong to the customer may be downloaded."
-          },
-          {
-            "id": "BR-059",
-            "text": "Download is shown only on result screens the customer is authorized to access."
-          },
-          {
-            "id": "BR-060",
-            "text": "Both new and older images in history may be downloaded."
-          },
-          {
-            "id": "BR-061",
-            "text": "Images are downloaded as PNG files at the original quality."
-          },
-          {
-            "id": "BR-062",
-            "text": "The downloaded image is the official image with the logo."
-          },
-          {
-            "id": "BR-063",
-            "text": "Filename pattern: mauhoa_[ma-ket-qua]_[yyyyMMdd_HHmmss].png."
+        "id": "AC-005",
+        "given": {
+          "en": "The flower customization request is created successfully.",
+          "vi": "Yêu cầu tạo mẫu hoa được tạo thành công."
+        },
+        "when": {
+          "en": "The system saves the flower customization request.",
+          "vi": "Hệ thống lưu yêu cầu tạo mẫu hoa."
+        },
+        "then": {
+          "en": "The flower customization request must have the initial status Draft.",
+          "vi": "Yêu cầu tạo mẫu hoa phải có trạng thái ban đầu là Bản nháp."
+        },
+        "and": [
+          {
+            "en": "The system must not automatically transition to the AI generation status.",
+            "vi": "Hệ thống không được tự động chuyển sang trạng thái tạo AI."
           }
         ]
       }
     ]
   },
   {
-    "group": "greeting",
-    "title": "AI Greeting Card Creation User Stories",
-    "items": [
+    "id": "AI-US-002",
+    "title": {
+      "en": "Generate Customized Flower Image Using AI",
+      "vi": "Khách hàng tạo mẫu hoa bằng AI"
+    },
+    "statement": {
+      "en": "As a signed-in customer with a flower customization request, I want to use AI to generate a flower design image based on the initialized request, so that I can visualize the result before deciding whether to download it, add it to the cart, or place an order.",
+      "vi": "Là một khách hàng đã đăng nhập và có yêu cầu tạo mẫu hoa, tôi muốn sử dụng AI để tạo ra hình ảnh mẫu hoa dựa trên yêu cầu tạo mẫu hoa đã khởi tạo, giúp tôi hình dung kết quả trước khi quyết định tải xuống, thêm vào giỏ hàng hoặc đặt hàng."
+    },
+    "acceptanceCriteria": [
       {
-        "id": "US-B01",
-        "featureGroup": "F01 — Configure cards at Checkout",
-        "title": "Select a card type at Checkout",
-        "source": "STORY-035",
-        "story": "As a customer completing Checkout, I want to choose no card, a free card or a Custom card, so that I can select the card type that suits my flower order.",
-        "criteria": [
+        "id": "AC-001",
+        "given": {
+          "en": "The customer is on a screen with AI flower design generation functionality.",
+          "vi": "Khách hàng đang ở màn hình có chức năng tạo mẫu hoa bằng AI."
+        },
+        "when": {
+          "en": "The customer selects \"Generate AI bouquet now\" or \"Regenerate\".",
+          "vi": "Khách hàng ấn chọn \"Tạo bó hoa AI ngay\" hoặc \"Tạo lại\"."
+        },
+        "then": {
+          "en": "The system must check the remaining daily AI generation credits before accepting the request.",
+          "vi": "Hệ thống phải kiểm tra số lượt AI còn lại trong ngày trước khi chấp nhận request."
+        },
+        "and": [
           {
-            "title": "AC-01 — Display card options",
-            "given": "Given the customer is signed in and has a valid Checkout.",
-            "when": "When the customer opens card configuration.",
-            "then": "Then the system displays “With card” and “No card”, and allows a Free Card or Custom Card to be selected when the customer chooses With card."
-          },
-          {
-            "title": "AC-02 — Choose no card",
-            "given": "Given the customer is at Checkout.",
-            "when": "When the customer selects “No card”.",
-            "then": "Then the system does not require card information or add a card charge."
-          },
-          {
-            "title": "AC-03 — Select a free card",
-            "given": "Given the customer selects “Free Card”.",
-            "when": "When the customer enters a valid greeting.",
-            "then": "Then the system saves the card content to Checkout without applying Custom Card Size prices or surcharges."
-          },
-          {
-            "title": "AC-04 — Select a Custom Card",
-            "given": "Given the customer selects “Custom Card”.",
-            "when": "When the system displays card configuration.",
-            "then": "Then the customer can continue selecting the format, Size and Template and entering a greeting."
-          },
-          {
-            "title": "AC-05 — Change the card selection",
-            "given": "Given Checkout already has a card selection.",
-            "when": "When the customer selects another card.",
-            "then": "Then the new selection replaces the current Checkout selection without deleting existing card data from History."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-051",
-            "text": "Required content: When selecting a card, the customer must enter valid card content/a greeting. Separate Sender or Recipient fields are not required."
-          },
-          {
-            "id": "BR-053",
-            "text": "One card in Checkout: Each Checkout has at most one card selection at a time."
-          },
-          {
-            "id": "BR-056",
-            "text": "Ownership: Customers may only configure and attach cards to Checkouts belonging to their own account."
+            "en": "If the customer has no daily AI generation credits remaining, the system must not create a new AI Job.",
+            "vi": "Nếu khách hàng không còn lượt AI trong ngày, hệ thống không được tạo job AI mới."
           }
         ]
       },
       {
-        "id": "US-B02",
-        "featureGroup": "F01 — Configure cards at Checkout",
-        "title": "Configure a Custom Card by format, Size and Template",
-        "source": "STORY-035",
-        "story": "As a customer who has selected a Custom Card, I want to choose Printed or Handwritten format, Size and Template, so that I can personalize the greeting card design and presentation.",
-        "criteria": [
+        "id": "AC-002",
+        "given": {
+          "en": "The system has collected all input data.",
+          "vi": "Hệ thống đã thu thập đầy đủ dữ liệu đầu vào."
+        },
+        "when": {
+          "en": "The system constructs the input to send to AI.",
+          "vi": "Hệ thống xây dựng nội dung đầu vào gửi sang AI."
+        },
+        "then": {
+          "en": "The system must apply the following priority order: selected Combo configuration by Size > Size > bouquet style > Mockup > wrapping paper and ribbon.",
+          "vi": "Hệ thống phải áp dụng thứ tự ưu tiên: cấu hình Combo đã chọn theo Size > Size > kiểu bó > Mockup > giấy gói và ruy băng."
+        },
+        "and": [
           {
-            "title": "AC-01 — Select the card format",
-            "given": "Given the customer has selected a Custom Card.",
-            "when": "When the system displays card configuration.",
-            "then": "Then the system allows Printed or Handwritten format to be selected."
+            "en": "AI must attempt to match the flower components, quantities, bouquet style, layout or setting of the input data and selected Mockup as closely as possible.",
+            "vi": "AI phải cố gắng tạo kết quả bám sát thành phần hoa, số lượng, kiểu bó, bố cục hoặc bối cảnh của dữ liệu đầu vào và Mockup đã chọn."
           },
           {
-            "title": "AC-02 — Select Size and Template",
-            "given": "Given the customer is configuring a Custom Card.",
-            "when": "When the system loads the options.",
-            "then": "Then the system displays available Sizes and Templates for the selected format."
-          },
-          {
-            "title": "AC-03 — Enter a greeting",
-            "given": "Given the customer has selected the design information.",
-            "when": "When the customer enters card content.",
-            "then": "Then the system validates the content against the applicable word limit."
-          },
-          {
-            "title": "AC-04 — Check availability",
-            "given": "Given the Template or Size is inactive or soft-deleted.",
-            "when": "When the customer saves the configuration.",
-            "then": "Then the system refuses and asks the customer to select an available Template or Size."
-          },
-          {
-            "title": "AC-05 — Validate required data",
-            "given": "Given the customer is missing a format, Size, Template or valid greeting.",
-            "when": "When the customer saves the configuration.",
-            "then": "Then the system displays an error and does not save the invalid configuration."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-051",
-            "text": "Card content: A greeting is required and must comply with the word limit."
-          },
-          {
-            "id": "BR-053",
-            "text": "One card selection: Checkout has only one card selection at a time."
-          },
-          {
-            "id": "BR-056",
-            "text": "Ownership: Card configuration may only be updated in a Checkout belonging to the current account."
+            "en": "The AI image is illustrative only and must not be used as official data to determine the components or material quantities of the flower customization request.",
+            "vi": "Ảnh AI chỉ mang tính chất minh họa và không được sử dụng làm dữ liệu chính thức để xác định thành phần hoặc số lượng nguyên vật liệu của yêu cầu tạo mẫu hoa."
           }
         ]
       },
       {
-        "id": "US-B03",
-        "featureGroup": "F01 — Configure cards at Checkout",
-        "title": "Attach an image to a Custom Card",
-        "source": "STORY-035",
-        "story": "As a customer designing a Custom Card, I want to attach a personal image, so that I can add visual content to the AI card design.",
-        "criteria": [
+        "id": "AC-003",
+        "given": {
+          "en": "The flower customization request already has an AI Job in Generating status.",
+          "vi": "Yêu cầu tạo mẫu hoa đã có một AI Job đang ở trạng thái \"Đang tạo\"."
+        },
+        "when": {
+          "en": "The system receives one or more additional generate requests for the same request, including concurrent requests from multiple tabs or clients.",
+          "vi": "Hệ thống nhận thêm một hoặc nhiều request generate cho cùng yêu cầu, kể cả request đồng thời từ nhiều tab hoặc client."
+        },
+        "then": {
+          "en": "The system must not create a new AI Job.",
+          "vi": "Hệ thống không được tạo AI Job mới."
+        },
+        "and": [
           {
-            "title": "AC-01 — Allow an image attachment",
-            "given": "Given the customer is configuring a Custom Card.",
-            "when": "When the customer selects an image attachment.",
-            "then": "Then the system accepts at most one valid image."
+            "en": "At any time, a flower customization request may have at most 01 AI Job processing.",
+            "vi": "Tại mọi thời điểm, một yêu cầu tạo mẫu hoa chỉ được có tối đa 01 AI Job đang xử lý."
           },
           {
-            "title": "AC-02 — Validate the format",
-            "given": "Given the customer selects an image file.",
-            "when": "When the file is neither PNG nor JPG.",
-            "then": "Then the system rejects the file and displays an invalid-file message."
-          },
-          {
-            "title": "AC-03 — Validate file size",
-            "given": "Given the customer uploads an image.",
-            "when": "When the file exceeds 10 MB.",
-            "then": "Then the system rejects it and allows another image to be selected."
-          },
-          {
-            "title": "AC-04 — Attachment is optional",
-            "given": "Given all required Custom Card information is valid.",
-            "when": "When the customer does not attach an image.",
-            "then": "Then the system still allows the card configuration to be saved."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-052",
-            "text": "Attached image: At most one PNG/JPG image, no larger than 10 MB."
-          },
-          {
-            "id": "BR-056",
-            "text": "Ownership: Images and card configuration may only be attached to a valid Checkout belonging to the current customer."
+            "en": "Rejected requests must not deduct additional AI generation credits.",
+            "vi": "Các request bị từ chối không được trừ thêm lượt AI."
           }
         ]
       },
       {
-        "id": "US-B04",
-        "featureGroup": "F01 — Configure cards at Checkout",
-        "title": "Calculate the price and save card configuration to Checkout",
-        "source": "STORY-035",
-        "story": "As a customer who has completed card configuration, I want the system to calculate the price and save the card to Checkout, so that I know the cost before confirming payment.",
-        "criteria": [
+        "id": "AC-004",
+        "given": {
+          "en": "The AI request has been accepted and 01 AI generation credit has been deducted.",
+          "vi": "Request AI đã được chấp nhận và đã trừ 01 lượt AI."
+        },
+        "when": {
+          "en": "AI returns a valid output image, the system saves the image successfully, and the history record is created successfully.",
+          "vi": "AI trả về ảnh output hợp lệ, hệ thống lưu ảnh thành công và tạo bản ghi lịch sử thành công."
+        },
+        "then": {
+          "en": "The system saves exactly 01 flower design image for that generation.",
+          "vi": "Hệ thống lưu đúng 01 ảnh mẫu hoa cho lần generate đó."
+        },
+        "and": [
           {
-            "title": "AC-01 — Price a Printed Custom Card",
-            "given": "Given the customer has a valid Printed Custom Card configuration.",
-            "when": "When the system calculates the card price.",
-            "then": "Then the card price equals the current price of the selected Size."
+            "en": "The system creates exactly 01 History item for the generation.",
+            "vi": "Hệ thống tạo đúng 01 History item cho lần generate."
           },
           {
-            "title": "AC-02 — Price a Handwritten Custom Card",
-            "given": "Given the customer has a valid Handwritten Custom Card configuration.",
-            "when": "When the system calculates the price.",
-            "then": "Then the card price equals the Size price plus the Active handwriting surcharge for the word count."
+            "en": "The AI Job is updated to Generated.",
+            "vi": "AI job được cập nhật thành \"Đã tạo\"."
           },
           {
-            "title": "AC-03 — Save the configuration",
-            "given": "Given the card data and price are valid.",
-            "when": "When the customer saves the configuration.",
-            "then": "Then the system saves the card type, content, format, Size, Template, optional image attachment, price and pricing word count to Checkout."
-          },
-          {
-            "title": "AC-04 — Update the subtotal",
-            "given": "Given the system has calculated a valid card price.",
-            "when": "When the card configuration is saved.",
-            "then": "Then the system includes the card price in the Checkout subtotal."
-          },
-          {
-            "title": "AC-05 — Do not generate an AI image yet",
-            "given": "Given the Custom Card configuration has been saved successfully.",
-            "when": "When the customer continues Checkout.",
-            "then": "Then the system creates no AI Job, image or History record and deducts no quota."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-054",
-            "text": "Pricing: Printed Card = Size price; Handwritten Card = Size price + handwriting surcharge by word count."
-          },
-          {
-            "id": "BR-051",
-            "text": "Greeting limit: Content must meet the applicable word limit."
-          },
-          {
-            "id": "BR-053",
-            "text": "One card in Checkout: Only one card selection is saved at a time."
-          },
-          {
-            "id": "BR-056",
-            "text": "Ownership: Checkout must belong to the current customer."
+            "en": "The system does not refund the deducted AI generation credit.",
+            "vi": "Hệ thống không hoàn lại lượt AI đã trừ."
           }
         ]
       },
       {
-        "id": "US-B05",
-        "featureGroup": "F02 — Generate cards with AI",
-        "title": "Pay for the order to enable Custom Card generation",
-        "source": "STORY-039",
-        "story": "As a customer who has configured a Custom Card, I want to complete Checkout and pay for my order, so that I can confirm the order and continue generating an AI card image.",
-        "criteria": [
+        "id": "AC-005",
+        "given": {
+          "en": "The AI request has been accepted and 1 AI generation credit has been deducted.",
+          "vi": "Request AI đã được chấp nhận và đã trừ 1 lượt AI."
+        },
+        "when": {
+          "en": "The Job still fails after all automatic retries.",
+          "vi": "Job vẫn thất bại sau khi hoàn tất các lần tự động thử lại."
+        },
+        "then": {
+          "en": "The system must refund exactly 1 AI generation credit.",
+          "vi": "Hệ thống phải hoàn lại đúng 1 lượt AI."
+        },
+        "and": [
           {
-            "title": "AC-01 — Create an Order",
-            "given": "Given Checkout belongs to the current customer and contains valid data.",
-            "when": "When the customer selects “Complete Checkout”.",
-            "then": "Then the system creates exactly one Order from Checkout."
+            "en": "No History item is created.",
+            "vi": "Không tạo History item."
           },
           {
-            "title": "AC-02 — Save a configuration snapshot",
-            "given": "Given Checkout contains a new Custom Card.",
-            "when": "When the Order is created.",
-            "then": "Then the system saves a snapshot of the card content, Size, format, Template, price and paid word count."
-          },
-          {
-            "title": "AC-03 — Payment has not succeeded",
-            "given": "Given the Order has no verified Payment SUCCESS.",
-            "when": "When the customer attempts to generate a Custom Card with AI.",
-            "then": "Then the system refuses and creates no AI Job, image or History record."
-          },
-          {
-            "title": "AC-04 — Successful payment",
-            "given": "Given the Order contains a new Custom Card configuration.",
-            "when": "When the system verifies Payment SUCCESS.",
-            "then": "Then the system allows the customer to continue to Custom Card generation after payment."
-          },
-          {
-            "title": "AC-05 — Failed payment",
-            "given": "Given the Order has been created.",
-            "when": "When Payment is determined to be FAILED.",
-            "then": "Then the system does not allow Custom Card generation or create an AI Job."
-          },
-          {
-            "title": "AC-06 — Prevent duplicate Orders",
-            "given": "Given Checkout has already created an Order successfully.",
-            "when": "When the Checkout completion request is sent again.",
-            "then": "Then the system does not create another Order for the same Checkout."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-087",
-            "text": "Order creation timing: An Order is created only after the customer completes Checkout and the backend confirms the final conditions."
-          },
-          {
-            "id": "BR-088",
-            "text": "Initial status: New Orders are PENDING until payment is verified or the Order is canceled."
-          },
-          {
-            "id": "BR-090",
-            "text": "Payment retry: Customers may retry payment while the Order remains PENDING and has not expired."
-          },
-          {
-            "id": "BR-091",
-            "text": "Order cancellation: Orders without successful payment after 24 hours are canceled according to the rule."
-          },
-          {
-            "id": "BR-092",
-            "text": "Final pricing: The backend calculates the final total when Checkout is completed."
-          },
-          {
-            "id": "BR-094",
-            "text": "Card configuration after Order creation: Customers cannot change or remove the card selection once the Order is created."
+            "en": "Each Job may receive a credit refund at most once.",
+            "vi": "Mỗi job chỉ được hoàn lượt tối đa một lần."
           }
         ]
       },
       {
-        "id": "US-B06",
-        "featureGroup": "F02 — Generate cards with AI",
-        "title": "Generate a Custom Card image with AI after payment",
-        "source": "STORY-035, STORY-039, STORY-036; BR-048, BR-154",
-        "note": "This story is a proposed synthesis of related business conditions. A standalone source User Story fully specifying the first generation has not been verified.",
-        "story": "As a customer who has successfully paid for an order with a Custom Card, I want AI to generate a card image from the paid configuration, so that I can preview the design before confirming the card.",
-        "criteria": [
+        "id": "AC-006",
+        "given": {
+          "en": "The AI Job for the current generation is in Generating status.",
+          "vi": "AI job của lần generate hiện tại đang ở trạng thái \"Đang tạo\"."
+        },
+        "when": {
+          "en": "The customer reloads or leaves the page.",
+          "vi": "Khách hàng reload hoặc rời khỏi trang."
+        },
+        "then": {
+          "en": "The AI Job must continue processing.",
+          "vi": "Job AI vẫn phải tiếp tục xử lý."
+        },
+        "and": [
           {
-            "title": "AC-01 — Card generation conditions",
-            "given": "Given the Order belongs to the current customer, contains a new Custom Card and has verified Payment SUCCESS.",
-            "when": "When the customer continues to card generation.",
-            "then": "Then the system allows generation if the configuration and quota remain valid."
-          },
-          {
-            "title": "AC-02 — Check quota",
-            "given": "Given the customer has exhausted the daily quota or the generation limit for the source flower design.",
-            "when": "When the customer submits a card generation request.",
-            "then": "Then the system does not create a new AI Job."
-          },
-          {
-            "title": "AC-03 — Create an AI Job",
-            "given": "Given the request is valid and usage remains.",
-            "when": "When the system accepts the request.",
-            "then": "Then the system creates an AI Job and records one usage against both the daily quota and source flower design limit."
-          },
-          {
-            "title": "AC-04 — Use the card configuration",
-            "given": "Given the Order has a valid Custom Card configuration snapshot.",
-            "when": "When the system sends the image generation request to AI.",
-            "then": "Then the system uses the Template, Size, format, greeting content and optional image attachment."
-          },
-          {
-            "title": "AC-05 — Handle content by format",
-            "given": "Given the customer selects Typed or Calligraphy format.",
-            "when": "When AI generates the card image.",
-            "then": "Then Typed format must display the greeting verbatim; Calligraphy is not required to render the greeting on the image."
-          },
-          {
-            "title": "AC-06 — Save the result",
-            "given": "Given AI generates a valid output image.",
-            "when": "When the system completes processing.",
-            "then": "Then the system saves the official PNG image without a logo and creates the corresponding History record."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-048",
-            "text": "Card generation quota: A maximum of 10 generations per day and 3 per source flower design; both limits apply simultaneously."
-          },
-          {
-            "id": "BR-055",
-            "text": "Duplicate requests: A valid request must not create multiple AI Jobs, images, History records or quota usages."
-          },
-          {
-            "id": "BR-154",
-            "text": "Content by format: Typed Cards must include the greeting verbatim; Calligraphy need not render the greeting on the image."
-          },
-          {
-            "id": "BR-156",
-            "text": "Flower design limit: Card generation must follow the 3-generation limit per flower design within the defined business scope."
-          },
-          {
-            "id": "BR-272",
-            "text": "Content editing: Edited content must not exceed the paid word count."
+            "en": "When the customer returns, the system must display the correct current status or final result.",
+            "vi": "Khi khách hàng quay lại, hệ thống phải hiển thị đúng trạng thái hiện tại hoặc kết quả cuối cùng."
           }
         ]
       },
       {
-        "id": "US-B07",
-        "featureGroup": "F02 — Generate cards with AI",
-        "title": "Regenerate and confirm a Custom Card image",
-        "source": "STORY-036",
-        "story": "As a customer in the Custom Card generation step after successful payment, I want to regenerate the card image when I am not satisfied, so that I can select a suitable design before confirmation.",
-        "criteria": [
+        "id": "AC-007",
+        "given": {
+          "en": "The AI request has been accepted and 1 AI generation credit has been deducted.",
+          "vi": "Request AI đã được chấp nhận và đã trừ 1 lượt AI."
+        },
+        "when": {
+          "en": "The AI service fails, returns no valid image, or the system cannot save the result.",
+          "vi": "AI service lỗi, không trả ảnh hợp lệ hoặc hệ thống không lưu được kết quả."
+        },
+        "then": {
+          "en": "The system automatically retries at most 2 times within the same Job.",
+          "vi": "Hệ thống tự động thử lại tối đa 2 lần trong cùng job."
+        },
+        "and": [
           {
-            "title": "AC-01 — Display Regenerate",
-            "given": "Given the Order has a new Custom Card, Payment SUCCESS and meets generation conditions.",
-            "when": "When the customer views a card result in the post-payment generation step.",
-            "then": "Then the system displays “Regenerate”."
+            "en": "No additional AI generation credits are deducted and the AI Job remains in Generating status.",
+            "vi": "Không trừ thêm lượt AI và AI Job tiếp tục giữ trạng thái \"Đang tạo\"."
           },
           {
-            "title": "AC-02 — Create a new Job",
-            "given": "Given the customer has daily quota and flower design generations remaining.",
-            "when": "When the customer selects “Regenerate”.",
-            "then": "Then the system creates a new AI Job and records one usage against both limits."
-          },
-          {
-            "title": "AC-03 — Limit greeting edits",
-            "given": "Given the customer edits the greeting before regeneration.",
-            "when": "When the new word count does not exceed the paid word count.",
-            "then": "Then the system allows continuation if all other conditions are valid."
-          },
-          {
-            "title": "AC-04 — Do not change Template or Size",
-            "given": "Given the customer is in post-payment regeneration.",
-            "when": "When the configuration screen is displayed.",
-            "then": "Then the system does not allow the paid Template or Size to be changed."
-          },
-          {
-            "title": "AC-05 — Save a new result",
-            "given": "Given the regeneration request has been accepted.",
-            "when": "When AI returns a valid image.",
-            "then": "Then the system saves a PNG without a logo and creates a new History record."
-          },
-          {
-            "title": "AC-06 — Refund quota on failure",
-            "given": "Given the regeneration Job has recorded quota usage.",
-            "when": "When AI fails after all retries.",
-            "then": "Then the system creates no new History record and refunds one usage against both limits."
-          },
-          {
-            "title": "AC-07 — No regeneration from History",
-            "given": "Given the customer is viewing History or an older card detail page.",
-            "when": "When the customer looks for or sends a regeneration request.",
-            "then": "Then the system does not display the function and the backend must reject the request."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-044",
-            "text": "Regeneration scope: Regeneration is only allowed in Custom Card creation after Payment SUCCESS, never from History."
-          },
-          {
-            "id": "BR-048",
-            "text": "Quota: Regeneration counts as a new generation."
-          },
-          {
-            "id": "BR-154",
-            "text": "Content by format: The new image must follow the greeting display rules."
-          },
-          {
-            "id": "BR-156",
-            "text": "Flower design limit: Regeneration still counts against the generation limit for the flower design."
-          },
-          {
-            "id": "BR-272",
-            "text": "Paid word count: The greeting word count must not exceed the paid allowance."
+            "en": "Only if the Job still fails after the retries does the system change its status to Failed, refund 1 AI generation credit, and create no History item.",
+            "vi": "Chỉ khi vẫn thất bại sau các lần thử lại, hệ thống mới chuyển trạng thái AI Job thành \"Lỗi\", hoàn lại 1 lượt AI và không tạo History item."
           }
         ]
       },
       {
-        "id": "US-B08",
-        "featureGroup": "F03 — View and manage card results",
-        "title": "View AI card generation history",
-        "source": "STORY-045",
-        "story": "As a customer who has used AI card generation, I want to view my generated cards and their details, so that I can revisit designs and access the actions still permitted.",
-        "criteria": [
+        "id": "AC-008",
+        "given": {
+          "en": "An AI flower design Job is processing for a request that passed validation and has a saved snapshot of source data.",
+          "vi": "AI Job tạo mẫu hoa đang được xử lý cho một yêu cầu đã validate thành công và đã lưu snapshot dữ liệu nguồn."
+        },
+        "when": {
+          "en": "An Admin soft-deletes, marks Inactive, or makes a source data item unavailable while the AI Job is processing.",
+          "vi": "Admin xóa mềm, chuyển Inactive hoặc ngừng khả dụng một dữ liệu nguồn trong lúc AI Job đang xử lý."
+        },
+        "then": {
+          "en": "The system continues the AI Job using the data recorded when the request was accepted.",
+          "vi": "Hệ thống vẫn tiếp tục AI Job theo dữ liệu đã được ghi nhận tại thời điểm request được chấp nhận."
+        },
+        "and": [
           {
-            "title": "AC-01 — Display History",
-            "given": "Given the customer has successfully generated AI cards.",
-            "when": "When the customer opens “Designed cards”.",
-            "then": "Then the system displays cards with images belonging to the customer, newest first."
+            "en": "If AI generates a valid output image, the system still adds the logo, saves the result image, and creates exactly 01 History item.",
+            "vi": "Nếu AI tạo được ảnh output hợp lệ, hệ thống vẫn gắn logo, lưu ảnh kết quả và tạo đúng 01 History item."
           },
           {
-            "title": "AC-02 — Do not save failed results",
-            "given": "Given a generation produces no valid output image.",
-            "when": "When the Job ends.",
-            "then": "Then the system creates no History item for that generation."
-          },
-          {
-            "title": "AC-03 — View card details",
-            "given": "Given the customer selects a card belonging to their account.",
-            "when": "When the card detail page is opened.",
-            "then": "Then the system displays the image, card information and related Orders if any."
-          },
-          {
-            "title": "AC-04 — Card linked to multiple Orders",
-            "given": "Given a card is used in multiple Orders.",
-            "when": "When the customer views History.",
-            "then": "Then the system displays only one original History item and may show the linked Orders."
-          },
-          {
-            "title": "AC-05 — Unavailable file",
-            "given": "Given the History record exists but the image file is missing or inaccessible.",
-            "when": "When the customer views card details.",
-            "then": "Then the system retains the record and displays “Image no longer available”."
-          },
-          {
-            "title": "AC-06 — Access rights",
-            "given": "Given the card belongs to another customer.",
-            "when": "When the user accesses it by ID or URL.",
-            "then": "Then the backend refuses and returns no image or metadata."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-044",
-            "text": "No regeneration from History: History supports only permitted actions, not regeneration from old results."
-          },
-          {
-            "id": "BR-048",
-            "text": "Quota: Viewing history does not generate usage."
-          },
-          {
-            "id": "BR-053",
-            "text": "Card selection: A Checkout uses only one card at a time; managing History does not change this limit."
-          },
-          {
-            "id": "BR-133–BR-139",
-            "text": "Detailed display and history retention rules are referenced in STORY-045."
-          }
-        ]
-      },
-      {
-        "id": "US-B09",
-        "featureGroup": "F03 — View and manage card results",
-        "title": "Select an existing card from History for Checkout",
-        "source": "STORY-042",
-        "story": "As a customer completing Checkout, I want to select a previously generated AI card from history, so that I can reuse an existing design without generating a new image.",
-        "criteria": [
-          {
-            "title": "AC-01 — Display eligible cards",
-            "given": "Given Checkout belongs to the current customer and has a valid source flower design.",
-            "when": "When the customer opens “Select a card from history”.",
-            "then": "Then the system displays only cards owned by the customer with valid images, generated from the same flower design as Checkout."
-          },
-          {
-            "title": "AC-02 — Select an existing card",
-            "given": "Given the customer selects a valid History card.",
-            "when": "When the system successfully validates it.",
-            "then": "Then the card is attached to Checkout and displayed in Order Summary."
-          },
-          {
-            "title": "AC-03 — Replace the current card",
-            "given": "Given Checkout currently selects card A.",
-            "when": "When the customer selects valid card B.",
-            "then": "Then B replaces A in Checkout, while A remains in History."
-          },
-          {
-            "title": "AC-04 — Do not call AI",
-            "given": "Given the customer selects an existing card from History.",
-            "when": "When the system attaches the card to Checkout.",
-            "then": "Then AI is not called, the image is not copied, no new History item is created and quota is not deducted."
-          },
-          {
-            "title": "AC-05 — Reuse a card",
-            "given": "Given the card was linked to another Order but remains valid for the current flower design.",
-            "when": "When the customer selects the card again.",
-            "then": "Then the system allows reuse without changing previous Orders."
-          },
-          {
-            "title": "AC-06 — Reject invalid cards",
-            "given": "Given the card is not owned by the customer, does not match the flower design or has an unavailable image file.",
-            "when": "When the customer attempts to select the card.",
-            "then": "Then the backend rejects it and does not attach the card to Checkout."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-053",
-            "text": "One card in Checkout: The new selection replaces the current card selection."
-          },
-          {
-            "id": "BR-056",
-            "text": "Ownership: Checkout must belong to the current customer."
-          },
-          {
-            "id": "BR-044",
-            "text": "Regeneration scope: Selecting a card from History is not generation and does not support regeneration from History."
-          },
-          {
-            "id": "BR-048",
-            "text": "Quota: Reusing a card does not change quota."
-          },
-          {
-            "id": "BR-110–BR-117",
-            "text": "Direct rules for selecting History cards are referenced in STORY-042."
-          }
-        ]
-      },
-      {
-        "id": "US-B10",
-        "featureGroup": "F03 — View and manage card results",
-        "title": "Download an AI card image",
-        "source": "STORY-041",
-        "story": "As a customer with a successfully generated AI card, I want to download the card image to my device, so that I can save or use the design outside the system.",
-        "criteria": [
-          {
-            "title": "AC-01 — Download from History",
-            "given": "Given the card belongs to the customer and its image file is available.",
-            "when": "When the customer selects “Download card” from History.",
-            "then": "Then the system returns the saved PNG file named thiep_[ma-thiep]_[yyyyMMdd_HHmmss].png."
-          },
-          {
-            "title": "AC-02 — Download from an Order",
-            "given": "Given the Order belongs to the customer and is linked to a valid card.",
-            "when": "When the customer downloads the card from Order Details.",
-            "then": "Then the system returns the correct PNG file named thiep_[ma-don-hang]_[yyyyMMdd_HHmmss].png."
-          },
-          {
-            "title": "AC-03 — Do not generate a new image",
-            "given": "Given the customer downloads an already generated card.",
-            "when": "When the system provides the file.",
-            "then": "Then the system does not call AI, create a new image or create a new History item."
-          },
-          {
-            "title": "AC-04 — No quota impact",
-            "given": "Given the customer has remaining or exhausted AI quota.",
-            "when": "When the customer downloads or re-downloads a valid card.",
-            "then": "Then quota remains unchanged and does not prevent the download."
-          },
-          {
-            "title": "AC-05 — Repeated downloads",
-            "given": "Given the card image remains available.",
-            "when": "When the customer downloads the same card again.",
-            "then": "Then the system continues returning the correct saved result file."
-          },
-          {
-            "title": "AC-06 — Unavailable file",
-            "given": "Given the History record still exists but the image is missing or inaccessible.",
-            "when": "When the customer requests a download.",
-            "then": "Then the system returns no file, retains the History record and displays “Image no longer available”."
-          },
-          {
-            "title": "AC-07 — Check ownership",
-            "given": "Given the card belongs to another account or is not linked to the Order being viewed.",
-            "when": "When the user submits a file download request.",
-            "then": "Then the backend refuses and provides neither the file nor a storage URL."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-048",
-            "text": "Quota: Downloading does not count as generation."
-          },
-          {
-            "id": "BR-044",
-            "text": "Image generation scope: Downloading is not regeneration and must not create an AI Job."
-          },
-          {
-            "id": "BR-101–BR-109",
-            "text": "Specific download rules are referenced in STORY-041."
+            "en": "The system retains the recorded AI generation credit deduction.",
+            "vi": "Hệ thống giữ nguyên lượt AI đã ghi nhận."
           }
         ]
       }
     ]
   },
   {
-    group: 'admin',
-    "title": "Admin Management User Stories",
-    "items": [
+    "id": "CARD-US-001",
+    "title": {
+      "en": "Configure Greeting Card at Checkout",
+      "vi": "Khách hàng cấu hình thiệp tại Checkout"
+    },
+    "statement": {
+      "en": "As a signed-in customer, I want to configure a greeting card at Checkout, so that I can select the card type and provide the card content required for the order before payment.",
+      "vi": "Là một khách hàng đã đăng nhập, tôi muốn cấu hình thiệp tại Checkout, để lựa chọn loại thiệp và cung cấp nội dung thiệp cần thiết cho đơn hàng trước khi thanh toán."
+    },
+    "acceptanceCriteria": [
       {
-        "id": "US-C01",
-        "featureGroup": "F01 — Flower AI Configuration Management",
-        "title": "Manage flower Mockups",
-        "source": "STORY-050, STORY-051, STORY-052, STORY-053",
-        "story": "As an Admin authorized to manage Mockups, I want to add, view and manage flower Mockup statuses, so that I can maintain the available Mockup list for customers customizing and generating AI flower images.",
-        "criteria": [
+        "id": "AC-001",
+        "given": {
+          "en": "The Checkout is valid and belongs to the current customer.",
+          "vi": "Checkout hợp lệ và thuộc khách hàng hiện tại."
+        },
+        "when": {
+          "en": "The customer selects \"No greeting card\".",
+          "vi": "Khách hàng chọn \"Không có thiệp\"."
+        },
+        "then": {
+          "en": "The system does not require greeting card information.",
+          "vi": "Hệ thống không yêu cầu nhập thông tin thiệp."
+        },
+        "and": [
           {
-            "title": "AC-01 — View the Mockup list",
-            "given": "Given the Admin has permission to manage Mockups.",
-            "when": "When the Admin accesses Mockup Management.",
-            "then": "Then the system displays the Mockup list and corresponding statuses."
+            "en": "The system does not add a greeting card charge.",
+            "vi": "Hệ thống không tính thêm giá thiệp."
           },
           {
-            "title": "AC-02 — Add a Mockup",
-            "given": "Given the Admin is in Mockup Management.",
-            "when": "When the Admin enters a valid name and uploads a PNG/JPG Mockup image no larger than 10 MB.",
-            "then": "Then the system displays an image Preview and allows the new Mockup to be saved if the data is valid."
-          },
-          {
-            "title": "AC-03 — Validate required Mockup data",
-            "given": "Given the Admin is adding a Mockup.",
-            "when": "When the name is blank, exceeds 50 characters or the image is invalid.",
-            "then": "Then the system refuses to create the Mockup and displays an error."
-          },
-          {
-            "title": "AC-04 — Change Mockup status",
-            "given": "Given the Mockup is Active or Inactive.",
-            "when": "When the Admin confirms the status change.",
-            "then": "Then the system saves the new status to Core Database."
-          },
-          {
-            "title": "AC-05 — Customer impact",
-            "given": "Given the Mockup has been set to Inactive.",
-            "when": "When a customer opens the Mockup selection step.",
-            "then": "Then that Mockup is absent from the available list."
-          },
-          {
-            "title": "AC-06 — Delete a Mockup",
-            "given": "Given the Mockup has not been soft-deleted.",
-            "when": "When the Admin confirms deletion.",
-            "then": "Then the system sets isDelete = true and removes the Mockup from the default list."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-163",
-            "text": "Access to Mockup management."
-          },
-          {
-            "id": "BR-164–BR-168",
-            "text": "Rules for adding Mockups, input data and images."
-          },
-          {
-            "id": "BR-169–BR-175",
-            "text": "Mockup status management rules."
-          },
-          {
-            "id": "BR-176, BR-181–BR-186",
-            "text": "Mockup deletion rules."
+            "en": "The system allows the customer to continue Checkout.",
+            "vi": "Hệ thống cho phép khách hàng tiếp tục Checkout."
           }
         ]
       },
       {
-        "id": "US-C02",
-        "featureGroup": "F01 — Flower AI Configuration Management",
-        "title": "Manage Custom AI flower Size configurations",
-        "source": "STORY-079, STORY-080, STORY-081, STORY-082, STORY-083",
-        "story": "As an Admin authorized to manage AI Custom data, I want to set up and manage Size configurations and their Combo quantities, so that I can control which flower configurations customers may use.",
-        "criteria": [
+        "id": "AC-002",
+        "given": {
+          "en": "The Checkout is valid and the customer has selected \"With greeting card\".",
+          "vi": "Checkout hợp lệ và khách hàng đã chọn \"Có thiệp\"."
+        },
+        "when": {
+          "en": "The customer selects \"Free greeting card\" and enters valid greeting card content.",
+          "vi": "Khách hàng chọn \"Thiệp Miễn phí\" và nhập Nội dung thiệp hợp lệ."
+        },
+        "then": {
+          "en": "The system saves the Free greeting card information to Checkout.",
+          "vi": "Hệ thống lưu thông tin Thiệp Miễn phí vào Checkout."
+        },
+        "and": [
           {
-            "title": "AC-01 — View Size configurations",
-            "given": "Given the Admin has permission to manage Size configurations.",
-            "when": "When the Admin opens Custom AI Flower Size Management.",
-            "then": "Then the system displays Size, Combo quantity, status and management actions."
+            "en": "The system does not require Sender or Recipient.",
+            "vi": "Hệ thống không yêu cầu Người gửi hoặc Người nhận."
           },
           {
-            "title": "AC-02 — Add a Size configuration",
-            "given": "Given the Admin is adding a Size configuration.",
-            "when": "When the Admin enters a valid Size and a positive integer Combo quantity.",
-            "then": "Then the system creates a configuration with default status Inactive."
+            "en": "The system does not apply a Size price or Custom greeting card surcharge.",
+            "vi": "Hệ thống không áp dụng giá Size hoặc phụ phí của Thiệp Custom."
           },
           {
-            "title": "AC-03 — Validate Combo quantity",
-            "given": "Given the Admin enters a Combo quantity below 1 or a non-integer.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system refuses to create or update the configuration."
-          },
-          {
-            "title": "AC-04 — Update a Size configuration",
-            "given": "Given the Size configuration exists.",
-            "when": "When the Admin updates the Size or Combo quantity with valid values.",
-            "then": "Then the system saves the new data and retains the current Active/Inactive status."
-          },
-          {
-            "title": "AC-05 — Prevent duplicate Sizes",
-            "given": "Given the Admin enters a Size already present in a non-deleted record.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system rejects the update and reports that the Size already exists."
-          },
-          {
-            "title": "AC-06 — Change Size configuration status",
-            "given": "Given the Size configuration is Active or Inactive.",
-            "when": "When the Admin performs a valid status change.",
-            "then": "Then the system updates the status as requested."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-273",
-            "text": "Custom AI Flower Size configuration: Management, data validation and configuration status rules."
-          }
-        ],
-        "rulesNote": "Creation, update, deletion and status-change conditions are detailed in STORY-079 through STORY-083."
-      },
-      {
-        "id": "US-C03",
-        "featureGroup": "F01 — Flower AI Configuration Management",
-        "title": "Manage flower wrapping style images",
-        "source": "STORY-074, STORY-075, STORY-076, STORY-077, STORY-078",
-        "story": "As an Admin authorized to manage AI Custom data, I want to manage flower wrapping style images, so that I can provide valid wrapping options for flower customization.",
-        "criteria": [
-          {
-            "title": "AC-01 — View wrapping style images",
-            "given": "Given the Admin has permission to manage wrapping style images.",
-            "when": "When the Admin opens the wrapping style image list.",
-            "then": "Then the system displays records and their management information."
-          },
-          {
-            "title": "AC-02 — Add a wrapping style image",
-            "given": "Given the Admin opens the add function.",
-            "when": "When the Admin provides valid data and selects Save.",
-            "then": "Then the system creates a wrapping style image record."
-          },
-          {
-            "title": "AC-03 — Validate wrapping image data",
-            "given": "Given required information is invalid.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system does not create a new record."
-          },
-          {
-            "title": "AC-04 — Update a wrapping image",
-            "given": "Given the wrapping style image exists.",
-            "when": "When the Admin edits information or replaces the Preview with a valid image.",
-            "then": "Then the system saves the new data and displays the updated Preview."
-          },
-          {
-            "title": "AC-05 — Manage wrapping image status",
-            "given": "Given a wrapping style image is Active or Inactive.",
-            "when": "When the Admin performs a valid status transition.",
-            "then": "Then the system updates the corresponding status."
-          },
-          {
-            "title": "AC-06 — Delete a wrapping image",
-            "given": "Given the wrapping style image is no longer needed.",
-            "when": "When the Admin performs and confirms a valid deletion.",
-            "then": "Then the system handles deletion using the prescribed data management mechanism."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-274",
-            "text": "Wrapping style image management rules."
-          },
-          {
-            "id": "BR-275",
-            "text": "Wrapping style image information update rules."
-          },
-          {
-            "id": "BR-277",
-            "text": "Wrapping style image availability status rules."
+            "en": "The system allows the customer to continue Checkout.",
+            "vi": "Hệ thống cho phép khách hàng tiếp tục Checkout."
           }
         ]
       },
       {
-        "id": "US-C04",
-        "featureGroup": "F01 — Flower AI Configuration Management",
-        "title": "Manage flower customization data availability",
-        "source": "STORY-052, STORY-053, STORY-078, STORY-082, STORY-083",
-        "note": "This composite story combines status management and deletion functions to clarify how Admin actions affect the customer experience. Its scope overlaps detailed configuration stories and should not automatically be counted as an independent development item.",
-        "story": "As an Admin managing Custom AI flower configurations, I want to control configuration data availability, so that customers cannot use options that have been discontinued.",
-        "criteria": [
+        "id": "AC-003",
+        "given": {
+          "en": "The Checkout is valid and the customer has selected \"Custom greeting card\".",
+          "vi": "Checkout hợp lệ và khách hàng đã chọn \"Thiệp Custom\"."
+        },
+        "when": {
+          "en": "The customer selects the \"Print\" format, Size, Card Template, and valid greeting card content.",
+          "vi": "Khách hàng chọn hình thức \"In\", Size, Mẫu thiệp và Nội dung thiệp hợp lệ."
+        },
+        "then": {
+          "en": "The system sets the greeting card price to the price of the selected Size.",
+          "vi": "Hệ thống xác định giá thiệp bằng giá của Size được chọn."
+        },
+        "and": [
           {
-            "title": "AC-01 — Deactivate a configuration",
-            "given": "Given the Admin changes a configuration to Inactive.",
-            "when": "When the system saves the new status.",
-            "then": "Then the configuration is no longer available for new customization requests under the rules for that data type."
+            "en": "The system saves the Printed greeting card configuration to Checkout.",
+            "vi": "Hệ thống lưu cấu hình Thiệp Custom dạng In vào Checkout."
           },
           {
-            "title": "AC-02 — Reactivate a configuration",
-            "given": "Given the configuration is Inactive and eligible for activation.",
-            "when": "When the Admin changes it to Active.",
-            "then": "Then the system records Active status."
-          },
-          {
-            "title": "AC-03 — Delete a configuration",
-            "given": "Given the Admin is authorized and the record may be deleted.",
-            "when": "When the Admin confirms the deletion.",
-            "then": "Then the system uses the deletion mechanism prescribed for the configuration type."
-          },
-          {
-            "title": "AC-04 — Check configuration permissions",
-            "given": "Given the user has no configuration management permission.",
-            "when": "When the user submits a status-change or deletion request.",
-            "then": "Then the backend must reject the action."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-169–BR-175",
-            "text": "Mockup status management."
-          },
-          {
-            "id": "BR-176, BR-181–BR-186",
-            "text": "Mockup deletion management."
-          },
-          {
-            "id": "BR-273",
-            "text": "Custom AI Flower Size configuration management."
-          },
-          {
-            "id": "BR-274, BR-277",
-            "text": "Wrapping style image and status management."
+            "en": "The system does not generate a card image or call AI at this step.",
+            "vi": "Hệ thống không tạo ảnh thiệp và không gọi AI tại bước này."
           }
         ]
       },
       {
-        "id": "US-C05",
-        "featureGroup": "F02 — Greeting Card Configuration Management",
-        "title": "Manage card sizes",
-        "source": "STORY-054, STORY-055, STORY-056, STORY-062, STORY-063",
-        "story": "As an Admin authorized to manage card configurations, I want to manage card dimensions, prices and word limits, so that I can provide valid Size choices and support accurate pricing.",
-        "criteria": [
+        "id": "AC-004",
+        "given": {
+          "en": "The Checkout is valid and the customer has selected \"Custom greeting card\".",
+          "vi": "Checkout hợp lệ và khách hàng đã chọn \"Thiệp Custom\"."
+        },
+        "when": {
+          "en": "The customer selects the \"Handwritten\" format, Size, Card Template, and valid greeting card content.",
+          "vi": "Khách hàng chọn hình thức \"Viết tay\", Size, Mẫu thiệp và Nội dung thiệp hợp lệ."
+        },
+        "then": {
+          "en": "The system counts characters/words in the greeting card content according to the current rules.",
+          "vi": "Hệ thống đếm số lượng chữ/từ của Nội dung thiệp theo quy tắc hiện hành."
+        },
+        "and": [
           {
-            "title": "AC-01 — View card Sizes",
-            "given": "Given the Admin has permission to manage card configurations.",
-            "when": "When the Admin opens the card size list.",
-            "then": "Then the system displays sizes and their configuration information."
+            "en": "The system identifies the Active handwriting surcharge configuration corresponding to the character/word count.",
+            "vi": "Hệ thống xác định cấu hình phụ phí viết tay Active tương ứng với số lượng chữ/từ."
           },
           {
-            "title": "AC-02 — Add a card size",
-            "given": "Given the Admin is adding a new Size.",
-            "when": "When the Admin enters valid dimensions, Size price and maximum word count.",
-            "then": "Then the system saves the new configuration to Core Database with status Active and isDelete = false."
+            "en": "The greeting card price equals the Size price plus the handwriting surcharge.",
+            "vi": "Giá thiệp bằng Giá Size cộng Phụ phí viết tay."
           },
           {
-            "title": "AC-03 — Validate card Size price",
-            "given": "Given the Admin enters a negative Size price.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system refuses to save."
+            "en": "The system saves the Handwritten Custom greeting card configuration to Checkout.",
+            "vi": "Hệ thống lưu cấu hình Thiệp Custom dạng Viết tay vào Checkout."
           },
           {
-            "title": "AC-04 — Validate maximum word count",
-            "given": "Given the Admin enters a maximum word count of zero or below.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system refuses to save."
-          },
-          {
-            "title": "AC-05 — Update a card size",
-            "given": "Given a card size exists.",
-            "when": "When the Admin updates it with valid data.",
-            "then": "Then the system saves the updated information under current rules."
-          },
-          {
-            "title": "AC-06 — Manage card size status",
-            "given": "Given the card size is Active or Inactive.",
-            "when": "When the Admin confirms the status change.",
-            "then": "Then the system updates the new status."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-191–BR-193",
-            "text": "Card size creation and data validation rules."
-          },
-          {
-            "id": "BR-223–BR-227",
-            "text": "Card size status management rules."
-          },
-          {
-            "id": "BR-250",
-            "text": "Additional card size configuration rules."
+            "en": "The system does not call AI at this step.",
+            "vi": "Hệ thống không gọi AI tại bước này."
           }
         ]
       },
       {
-        "id": "US-C06",
-        "featureGroup": "F02 — Greeting Card Configuration Management",
-        "title": "Manage Custom AI card Templates",
-        "source": "STORY-057, STORY-058, STORY-059, STORY-060, STORY-065",
-        "story": "As an Admin authorized to manage card templates, I want to add, update and manage Custom AI card Templates, so that I can maintain a design library for customers to choose from.",
-        "criteria": [
+        "id": "AC-005",
+        "given": {
+          "en": "The customer has selected a Template and Size for a Custom greeting card.",
+          "vi": "Khách hàng đã chọn Template và Size cho Thiệp Custom."
+        },
+        "when": {
+          "en": "The backend detects that the Template or Size is Inactive or soft-deleted.",
+          "vi": "Backend phát hiện Template hoặc Size đã Inactive hoặc bị xóa mềm."
+        },
+        "then": {
+          "en": "The system does not save the Custom greeting card configuration.",
+          "vi": "Hệ thống không lưu cấu hình Thiệp Custom."
+        },
+        "and": [
           {
-            "title": "AC-01 — View the Template list",
-            "given": "Given the Admin has permission to manage card templates.",
-            "when": "When the Admin accesses the card template list.",
-            "then": "Then the system displays templates with their information and management statuses."
+            "en": "The system does not use the unavailable Template or Size to calculate the price.",
+            "vi": "Hệ thống không sử dụng Template hoặc Size không còn khả dụng để tính giá."
           },
           {
-            "title": "AC-02 — Add a Template",
-            "given": "Given the Admin is adding a card template.",
-            "when": "When the Admin enters a name of at most 100 characters, a description of at most 200 characters and uploads a valid Preview image.",
-            "then": "Then the system saves the template with default status Active and isDelete = false."
-          },
-          {
-            "title": "AC-03 — Validate the Template image",
-            "given": "Given the Admin uploads a Template image.",
-            "when": "When the file is not PNG/JPG or exceeds 10 MB.",
-            "then": "Then the system rejects the file."
-          },
-          {
-            "title": "AC-04 — Update a Template",
-            "given": "Given a Template exists.",
-            "when": "When the Admin edits valid information and selects Save.",
-            "then": "Then the system updates the data in Core Database."
-          },
-          {
-            "title": "AC-05 — Keep the current image",
-            "given": "Given the Template already has a Preview image.",
-            "when": "When the Admin updates information without selecting a new image.",
-            "then": "Then the system retains the current image."
-          },
-          {
-            "title": "AC-06 — Change Template status",
-            "given": "Given the Template is Active or Inactive.",
-            "when": "When the Admin confirms the status change.",
-            "then": "Then the system updates the corresponding status."
-          },
-          {
-            "title": "AC-07 — Delete a Template",
-            "given": "Given the Template has not been soft-deleted.",
-            "when": "When the Admin performs and confirms deletion.",
-            "then": "Then the system handles deletion under the rules and excludes deleted templates from the default list."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-201–BR-204",
-            "text": "Add card templates and validate input data."
-          },
-          {
-            "id": "BR-205–BR-209",
-            "text": "Template status management."
-          },
-          {
-            "id": "BR-210–BR-214",
-            "text": "Template deletion and data preservation."
-          },
-          {
-            "id": "BR-232–BR-236",
-            "text": "Template updates."
-          },
-          {
-            "id": "BR-251, BR-252",
-            "text": "Additional card template management rules."
+            "en": "The system asks the customer to select an available Template or Size.",
+            "vi": "Hệ thống yêu cầu khách hàng chọn Template hoặc Size còn khả dụng."
           }
         ]
       },
       {
-        "id": "US-C07",
-        "featureGroup": "F02 — Greeting Card Configuration Management",
-        "title": "Manage handwritten card surcharge configurations",
-        "source": "STORY-061, STORY-064, STORY-066, STORY-067, STORY-068",
-        "story": "As an Admin authorized to manage card pricing, I want to set handwriting surcharges by word-count range, so that card prices correctly reflect the customer greeting content.",
-        "criteria": [
+        "id": "AC-006",
+        "given": {
+          "en": "The customer has configured a valid Custom greeting card at Checkout.",
+          "vi": "Khách hàng đã cấu hình Thiệp Custom hợp lệ tại Checkout."
+        },
+        "when": {
+          "en": "The system saves the greeting card configuration successfully.",
+          "vi": "Hệ thống lưu cấu hình thiệp thành công."
+        },
+        "then": {
+          "en": "The system creates no AI Job, card image, or History record and records no generation usage.",
+          "vi": "Hệ thống không tạo AI Job, không tạo ảnh thiệp, không tạo History record và không ghi nhận lượt generate."
+        },
+        "and": [
           {
-            "title": "AC-01 — View handwriting surcharges",
-            "given": "Given the Admin has permission to manage card pricing.",
-            "when": "When the Admin opens the handwriting surcharge configuration list.",
-            "then": "Then the system displays word-count ranges, surcharges and statuses."
-          },
-          {
-            "title": "AC-02 — Add a surcharge configuration",
-            "given": "Given the Admin is adding a surcharge.",
-            "when": "When the Admin enters a valid starting word count, ending word count, price and status.",
-            "then": "Then the system creates a new configuration in Core Database."
-          },
-          {
-            "title": "AC-03 — Validate the word-count range",
-            "given": "Given the starting word count exceeds the ending word count.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system refuses to create or update."
-          },
-          {
-            "title": "AC-04 — Check for overlapping ranges",
-            "given": "Given the new configuration is Active.",
-            "when": "When its word-count range overlaps another Active configuration.",
-            "then": "Then the system rejects the overlapping configuration."
-          },
-          {
-            "title": "AC-05 — Update a surcharge",
-            "given": "Given the surcharge configuration exists.",
-            "when": "When the Admin updates valid data.",
-            "then": "Then the system saves the new data and retains the current Active/Inactive status."
-          },
-          {
-            "title": "AC-06 — Change surcharge status",
-            "given": "Given the surcharge configuration is Active or Inactive.",
-            "when": "When the Admin performs a valid surcharge status change.",
-            "then": "Then the system saves the new status."
-          },
-          {
-            "title": "AC-07 — Exclude Inactive configurations",
-            "given": "Given a surcharge configuration is Inactive.",
-            "when": "When the system determines the surcharge for a new Handwritten card.",
-            "then": "Then the Inactive configuration is not used."
+            "en": "The Custom greeting card may only be generated after the Order is paid successfully.",
+            "vi": "Thiệp Custom chỉ được phép tạo sau khi Order được thanh toán thành công."
           }
-        ],
-        "rules": [
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CARD-US-002",
+    "title": {
+      "en": "Complete Checkout and Payment",
+      "vi": "Khách hàng hoàn tất Checkout và thanh toán Order"
+    },
+    "statement": {
+      "en": "As a signed-in customer, I want to complete Checkout and pay for the Order, so that I can confirm the order and continue the processing steps corresponding to my greeting card choice.",
+      "vi": "Là một khách hàng đã đăng nhập, tôi muốn hoàn tất Checkout và thanh toán Order, để xác nhận đơn hàng và tiếp tục các bước xử lý tương ứng với lựa chọn thiệp của mình."
+    },
+    "acceptanceCriteria": [
+      {
+        "id": "AC-001",
+        "given": {
+          "en": "The Checkout contains valid data.",
+          "vi": "Checkout có dữ liệu hợp lệ."
+        },
+        "when": {
+          "en": "The system completes Checkout.",
+          "vi": "Hệ thống hoàn tất Checkout."
+        },
+        "then": {
+          "en": "The system calculates the final total using the applicable Checkout components.",
+          "vi": "Hệ thống tính tổng tiền cuối theo các thành phần áp dụng trong Checkout."
+        },
+        "and": [
           {
-            "id": "BR-237–BR-241",
-            "text": "Create and validate handwriting surcharge configurations."
-          },
-          {
-            "id": "BR-242–BR-245",
-            "text": "Surcharge configuration updates."
-          },
-          {
-            "id": "BR-218, BR-228–BR-231",
-            "text": "Surcharge status management."
-          },
-          {
-            "id": "BR-239",
-            "text": "Conditions for using surcharge configurations in pricing."
+            "en": "The price saved for the Order is not changed by subsequent Admin price configuration updates.",
+            "vi": "Giá được lưu cho Order không bị thay đổi bởi việc Admin cập nhật cấu hình giá sau đó."
           }
         ]
       },
       {
-        "id": "US-C08",
-        "featureGroup": "F02 — Greeting Card Configuration Management",
-        "title": "Manage AI Free card templates",
-        "source": "STORY-069, STORY-070, STORY-071, STORY-072, STORY-073",
-        "story": "As an Admin authorized to manage AI Free card templates, I want to manage the free card template list, so that I can offer suitable card options to customers.",
-        "criteria": [
+        "id": "AC-002",
+        "given": {
+          "en": "The Checkout contains a new Custom greeting card configuration.",
+          "vi": "Checkout chứa cấu hình Thiệp Custom mới."
+        },
+        "when": {
+          "en": "The Order does not yet have Payment SUCCESS.",
+          "vi": "Order chưa có Payment SUCCESS."
+        },
+        "then": {
+          "en": "The system does not allow Custom greeting card generation.",
+          "vi": "Hệ thống không cho phép tạo Thiệp Custom."
+        },
+        "and": [
           {
-            "title": "AC-01 — View AI Free templates",
-            "given": "Given the Admin has access permission.",
-            "when": "When the Admin opens the AI Free card template list.",
-            "then": "Then the system displays templates and corresponding management information."
-          },
-          {
-            "title": "AC-02 — Add an AI Free template",
-            "given": "Given the Admin is creating an AI Free card template.",
-            "when": "When the Admin enters a name of at most 100 characters, a description of at most 200 characters and a valid Preview image.",
-            "then": "Then the system creates the template with the default status defined by the business configuration."
-          },
-          {
-            "title": "AC-03 — Validate the AI Free image file",
-            "given": "Given the Admin uploads a Preview image outside PNG/JPG/JPEG formats.",
-            "when": "When the Admin submits the template creation request.",
-            "then": "Then the system rejects the file and does not create the template."
-          },
-          {
-            "title": "AC-04 — Update an AI Free template",
-            "given": "Given the AI Free card template exists.",
-            "when": "When the Admin updates valid information.",
-            "then": "Then the system saves the changed information."
-          },
-          {
-            "title": "AC-05 — Change AI Free template status",
-            "given": "Given the card template is Active or Inactive.",
-            "when": "When the Admin requests a valid status change.",
-            "then": "Then the system updates the corresponding status."
-          },
-          {
-            "title": "AC-06 — Delete an AI Free template",
-            "given": "Given the Admin is authorized and the template may be deleted.",
-            "when": "When the Admin performs a valid deletion.",
-            "then": "Then the system applies the AI Free card template management rules."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-257–BR-260",
-            "text": "AI Free card template creation and data validation."
-          },
-          {
-            "id": "BR-264–BR-266",
-            "text": "AI Free card template Active/Inactive status management."
-          }
-        ],
-        "rulesNote": "Detailed update and deletion rules are described in STORY-071 and STORY-072."
-      },
-      {
-        "id": "US-C09",
-        "featureGroup": "F02 — Greeting Card Configuration Management",
-        "title": "Manage card configuration availability status",
-        "source": "STORY-059, STORY-060, STORY-063, STORY-064, STORY-073",
-        "note": "This composite story presents card configuration lifecycle controls. It overlaps detailed configuration stories and should not automatically be counted as an independent development item.",
-        "story": "As an Admin authorized to manage card configurations, I want to activate or deactivate configurations, so that customers can only select data appropriate to the current system state.",
-        "criteria": [
-          {
-            "title": "AC-01 — Set a configuration to Inactive",
-            "given": "Given a configuration is eligible for a status transition.",
-            "when": "When the Admin confirms changing it to Inactive.",
-            "then": "Then the system updates the status according to that configuration type rules."
-          },
-          {
-            "title": "AC-02 — Set a configuration to Active",
-            "given": "Given the configuration is Inactive and meets activation conditions.",
-            "when": "When the Admin confirms changing it to Active.",
-            "then": "Then the system updates Active status."
-          },
-          {
-            "title": "AC-03 — Confirm the action",
-            "given": "Given the status change requires confirmation.",
-            "when": "When the Admin selects the status change.",
-            "then": "Then the system displays a confirmation popup before saving."
-          },
-          {
-            "title": "AC-04 — Preserve status on cancellation",
-            "given": "Given the confirmation popup is displayed.",
-            "when": "When the Admin cancels the action.",
-            "then": "Then the system retains the configuration status."
-          },
-          {
-            "title": "AC-05 — Check status-change permissions",
-            "given": "Given the user has no configuration management permission.",
-            "when": "When the user submits a status-change request.",
-            "then": "Then the backend rejects the request."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-205–BR-209",
-            "text": "Custom AI card Template status management."
-          },
-          {
-            "id": "BR-223–BR-227",
-            "text": "Card size status management."
-          },
-          {
-            "id": "BR-218, BR-228–BR-231",
-            "text": "Handwriting surcharge status management."
-          },
-          {
-            "id": "BR-264–BR-266",
-            "text": "AI Free card template status management."
+            "en": "No AI Job, card image, or History record is created.",
+            "vi": "Không tạo AI Job, ảnh thiệp hoặc History record."
           }
         ]
       },
       {
-        "id": "US-C10",
-        "featureGroup": "F02 — Greeting Card Configuration Management",
-        "title": "Manage card configuration data integrity",
-        "source": "STORY-055, STORY-058, STORY-060, STORY-067, STORY-068",
-        "note": "This composite story brings together important data controls; it is not a standalone User Story in the original document. It overlaps detailed configuration stories and should not automatically be counted as an independent development item.",
-        "story": "As an Admin managing card configuration data, I want the system to validate and protect configuration integrity, so that inconsistent data does not affect card selection and pricing.",
-        "criteria": [
+        "id": "AC-003",
+        "given": {
+          "en": "The Order contains a new Custom greeting card configuration.",
+          "vi": "Order chứa cấu hình Thiệp Custom mới."
+        },
+        "when": {
+          "en": "The Order payment is verified successfully.",
+          "vi": "Payment của Order được xác minh thành công."
+        },
+        "then": {
+          "en": "The system allows the customer to continue to Custom greeting card creation.",
+          "vi": "Hệ thống cho phép khách hàng tiếp tục bước tạo Thiệp Custom."
+        },
+        "and": [
           {
-            "title": "AC-01 — Validate required configuration fields",
-            "given": "Given the Admin is creating or updating a configuration.",
-            "when": "When required data is missing.",
-            "then": "Then the system refuses to save and displays errors at the relevant fields."
+            "en": "The system does not treat the Checkout configuration as an already generated card.",
+            "vi": "Hệ thống không coi cấu hình tại Checkout là một thiệp đã generate."
           },
           {
-            "title": "AC-02 — Validate configuration values",
-            "given": "Given the Admin enters invalid values such as a negative price or invalid maximum word count.",
-            "when": "When the Admin selects Save.",
-            "then": "Then the system refuses to save under the rules of the configuration type."
-          },
-          {
-            "title": "AC-03 — Validate surcharge data",
-            "given": "Given the Admin defines a word-count range for handwriting surcharges.",
-            "when": "When the range is invalid or overlaps another Active configuration.",
-            "then": "Then the system rejects the configuration."
-          },
-          {
-            "title": "AC-04 — Preserve data when an operation fails",
-            "given": "Given the system cannot complete a save operation.",
-            "when": "When a processing error occurs.",
-            "then": "Then the system must not report success or leave inconsistent data."
-          },
-          {
-            "title": "AC-05 — Soft deletion",
-            "given": "Given a configuration type uses soft deletion.",
-            "when": "When the Admin deletes the record.",
-            "then": "Then the system follows the soft-deletion mechanism instead of automatically deleting all related data."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-191–BR-193",
-            "text": "Card size data validation."
-          },
-          {
-            "id": "BR-201–BR-204",
-            "text": "Card template validation and saving."
-          },
-          {
-            "id": "BR-210–BR-214",
-            "text": "Card template deletion and data preservation."
-          },
-          {
-            "id": "BR-237–BR-245",
-            "text": "Handwriting surcharge validation and updates."
+            "en": "If the customer edits the greeting card content before AI generation, the edited content must not exceed the paid word count.",
+            "vi": "Nếu khách hàng chỉnh sửa Nội dung thiệp trước khi tạo AI, nội dung sau chỉnh sửa không được vượt quá số lượng từ đã thanh toán."
           }
         ]
       },
       {
-        "id": "US-C11",
-        "featureGroup": "F03 — AI Content Monitoring",
-        "title": "Monitor Custom AI flower design history",
-        "source": "STORY-047, STORY-048",
-        "story": "As an Admin authorized to manage AI Custom, I want to view customer AI flower designs and their details, so that I can inspect results, configuration data and related orders.",
-        "criteria": [
+        "id": "AC-004",
+        "given": {
+          "en": "The Order has been created.",
+          "vi": "Order đã được tạo."
+        },
+        "when": {
+          "en": "Payment has not been verified successfully.",
+          "vi": "Payment chưa được xác minh thành công."
+        },
+        "then": {
+          "en": "The system does not process the Order as paid.",
+          "vi": "Hệ thống không xử lý Order như đã thanh toán."
+        },
+        "and": []
+      },
+      {
+        "id": "AC-005",
+        "given": {
+          "en": "Checkout has successfully created an Order from a valid completion request.",
+          "vi": "Checkout đã tạo thành công một Order từ request hoàn tất hợp lệ."
+        },
+        "when": {
+          "en": "The Checkout completion request is resubmitted.",
+          "vi": "Request hoàn tất Checkout bị gửi lại."
+        },
+        "then": {
+          "en": "The backend does not create another Order for the same Checkout.",
+          "vi": "Backend không tạo thêm Order cho cùng Checkout."
+        },
+        "and": [
           {
-            "title": "AC-01 — View AI flower results",
-            "given": "Given the Admin has permission to view AI Custom data.",
-            "when": "When the Admin opens AI Custom → Flower designs.",
-            "then": "Then the system displays results with valid images, newest first."
-          },
-          {
-            "title": "AC-02 — Display flower result information",
-            "given": "Given the list contains AI results.",
-            "when": "When the system displays the table.",
-            "then": "Then each item includes a Preview image, flower design ID, customer, source Combo, creation date and actions."
-          },
-          {
-            "title": "AC-03 — Search and filter flower results",
-            "given": "Given the list contains relevant data.",
-            "when": "When the Admin searches by customer, Order ID or flower design ID, or filters by Combo.",
-            "then": "Then the system displays results matching the conditions."
-          },
-          {
-            "title": "AC-04 — View flower design details",
-            "given": "Given the Admin selects an AI result.",
-            "when": "When the Admin opens Flower Design Details.",
-            "then": "Then the system displays customer information, source Combo, Core/Support components, Mockup, customization request and linked Orders."
-          },
-          {
-            "title": "AC-05 — Preview the result image",
-            "given": "Given the result image is available.",
-            "when": "When the Admin selects the Preview image.",
-            "then": "Then the system opens an Image Lightbox to view the result."
-          },
-          {
-            "title": "AC-06 — Do not duplicate results",
-            "given": "Given a flower design is linked to multiple Orders.",
-            "when": "When the Admin views the flower design list.",
-            "then": "Then the flower design appears only once in the AI result list."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-132",
-            "text": "Access rights: Only users with the corresponding permission may access AI management data."
-          },
-          {
-            "id": "BR-144–BR-146",
-            "text": "Custom AI flower list display and search rules."
-          },
-          {
-            "id": "BR-147–BR-149",
-            "text": "Flower design detail display rules."
-          },
-          {
-            "id": "BR-150–BR-152",
-            "text": "Order linking and related data handling rules."
+            "en": "The system does not create duplicate Payments or greeting card associations outside the permitted business rules.",
+            "vi": "Hệ thống không tạo trùng Payment hoặc liên kết thiệp ngoài nghiệp vụ cho phép."
           }
         ]
       },
       {
-        "id": "US-C12",
-        "featureGroup": "F03 — AI Content Monitoring",
-        "title": "Monitor and download AI card results",
-        "source": "STORY-043, STORY-044, STORY-046",
-        "story": "As an Admin authorized to manage AI Custom, I want to view history and details and download customer AI card results, so that I can review content and support business operations.",
-        "criteria": [
+        "id": "AC-006",
+        "given": {
+          "en": "Checkout is valid and eligible for completion.",
+          "vi": "Checkout hợp lệ và đủ điều kiện hoàn tất."
+        },
+        "when": {
+          "en": "The system encounters an error while creating the Order or related data.",
+          "vi": "Hệ thống gặp lỗi trong quá trình tạo Order hoặc dữ liệu liên quan."
+        },
+        "then": {
+          "en": "The system does not leave an Order, Bill, or greeting card association in an incomplete or inconsistent state.",
+          "vi": "Hệ thống không để lại Order, Bill hoặc liên kết thiệp ở trạng thái dở dang hoặc không đồng nhất."
+        },
+        "and": [
           {
-            "title": "AC-01 — View AI cards",
-            "given": "Given the Admin has permission to view AI card data.",
-            "when": "When the Admin opens AI Custom → Cards.",
-            "then": "Then the system displays History records with valid images, newest first."
-          },
-          {
-            "title": "AC-02 — Display card result information",
-            "given": "Given the list contains AI cards.",
-            "when": "When the system displays the results.",
-            "then": "Then each item includes a Preview image, card ID, customer, Template, Size, format and creation date."
-          },
-          {
-            "title": "AC-03 — View AI card details",
-            "given": "Given the Admin selects an AI card.",
-            "when": "When the Admin opens Card Details.",
-            "then": "Then the system displays the image, greeting, Template, Size, format, customer and linked Orders."
-          },
-          {
-            "title": "AC-04 — View the card image",
-            "given": "Given the card image is available.",
-            "when": "When the Admin selects the Preview image.",
-            "then": "Then the system opens an Image Lightbox and displays the image at its correct aspect ratio."
-          },
-          {
-            "title": "AC-05 — Download the card image",
-            "given": "Given the Admin has download permission and the image file is available.",
-            "when": "When the Admin selects “Download card image”.",
-            "then": "Then the system provides the saved result PNG file."
-          },
-          {
-            "title": "AC-06 — No new image on download",
-            "given": "Given the Admin downloads a valid card image.",
-            "when": "When the system provides the file.",
-            "then": "Then AI is not called, no new image or History record is created and customer quota is unchanged."
-          },
-          {
-            "title": "AC-07 — Unavailable image file",
-            "given": "Given the History record exists but the image file is inaccessible.",
-            "when": "When the Admin opens Card Details.",
-            "then": "Then the system retains metadata, displays “Image no longer available” and disables download."
-          }
-        ],
-        "rules": [
-          {
-            "id": "BR-121–BR-125",
-            "text": "AI card detail information rules."
-          },
-          {
-            "id": "BR-126–BR-132",
-            "text": "Card history list, search, filtering and access permission rules."
-          },
-          {
-            "id": "BR-140–BR-143",
-            "text": "AI card download rules for Admin."
+            "en": "Checkout must not be marked complete if the Order was not created successfully.",
+            "vi": "Checkout không được đánh dấu hoàn tất nếu Order chưa được tạo thành công."
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "CARD-US-003",
+    "title": {
+      "en": "Regenerate Greeting Card After Payment",
+      "vi": "Khách hàng tạo lại thiệp bằng AI trong bước tạo thiệp sau thanh toán"
+    },
+    "statement": {
+      "en": "As a signed-in customer with a successfully paid Order containing a Custom greeting card, I want to regenerate the card with AI during post-payment card creation, so that I have more card image options before confirming.",
+      "vi": "Là một khách hàng đã đăng nhập và có Order Thiệp Custom đã thanh toán thành công, tôi muốn tạo lại thiệp bằng AI trong bước tạo thiệp sau thanh toán, để có thêm lựa chọn ảnh thiệp phù hợp trước khi xác nhận."
+    },
+    "acceptanceCriteria": [
+      {
+        "id": "AC-001",
+        "given": {
+          "en": "The Order does not have Payment SUCCESS.",
+          "vi": "Order chưa Payment SUCCESS."
+        },
+        "when": {
+          "en": "The customer or client sends a Regenerate request.",
+          "vi": "Khách hàng hoặc client gửi request Tạo lại."
+        },
+        "then": {
+          "en": "The backend rejects the request.",
+          "vi": "Backend từ chối request."
+        },
+        "and": [
+          {
+            "en": "No AI Job is created, AI service is not called, no History record is created, and no quota is deducted.",
+            "vi": "Không tạo AI Job, không gọi AI service, không tạo History record và không trừ quota."
+          }
+        ]
+      },
+      {
+        "id": "AC-002",
+        "given": {
+          "en": "The backend receives a card Regenerate request from History.",
+          "vi": "Backend nhận request Tạo lại thiệp từ History."
+        },
+        "when": {
+          "en": "The request is processed.",
+          "vi": "Request được xử lý."
+        },
+        "then": {
+          "en": "The backend must reject the request.",
+          "vi": "Backend phải từ chối request."
+        },
+        "and": [
+          {
+            "en": "No AI Job is created, AI service is not called, no new image or History record is created, and no quota is deducted.",
+            "vi": "Không tạo AI Job, không gọi AI service, không tạo ảnh mới, không tạo History record và không trừ quota."
+          }
+        ]
+      },
+      {
+        "id": "AC-003",
+        "given": {
+          "en": "The customer selects \"Regenerate\" during post-payment Custom greeting card creation.",
+          "vi": "Khách hàng chọn \"Tạo lại\" trong bước tạo Thiệp Custom sau thanh toán."
+        },
+        "when": {
+          "en": "The backend accepts the request.",
+          "vi": "Request được backend chấp nhận."
+        },
+        "then": {
+          "en": "The system creates a new AI Job.",
+          "vi": "Hệ thống tạo AI Job mới."
+        },
+        "and": [
+          {
+            "en": "The system records exactly 01 use against the daily quota and 01 use against the source flower design generation limit.",
+            "vi": "Hệ thống ghi nhận đúng 01 lượt vào quota ngày và 01 lượt vào giới hạn generate của mẫu hoa nguồn."
+          }
+        ]
+      },
+      {
+        "id": "AC-004",
+        "given": {
+          "en": "The customer edits the greeting card content before regenerating.",
+          "vi": "Khách hàng chỉnh sửa Nội dung thiệp trước khi Tạo lại."
+        },
+        "when": {
+          "en": "The edited content has a word count less than or equal to the paid word count.",
+          "vi": "Nội dung sau chỉnh sửa có số lượng từ nhỏ hơn hoặc bằng số lượng từ đã thanh toán."
+        },
+        "then": {
+          "en": "The system allows regeneration to continue if the other conditions are valid.",
+          "vi": "Hệ thống cho phép tiếp tục Tạo lại nếu các điều kiện khác hợp lệ."
+        },
+        "and": []
+      },
+      {
+        "id": "AC-005",
+        "given": {
+          "en": "The customer edits the greeting card content before regenerating.",
+          "vi": "Khách hàng chỉnh sửa Nội dung thiệp trước khi Tạo lại."
+        },
+        "when": {
+          "en": "The edited content has a word count exceeding the paid word count.",
+          "vi": "Nội dung sau chỉnh sửa có số lượng từ vượt quá số lượng từ đã thanh toán."
+        },
+        "then": {
+          "en": "The system does not create an AI Job.",
+          "vi": "Hệ thống không tạo AI Job."
+        },
+        "and": [
+          {
+            "en": "The system does not call AI service or deduct quota.",
+            "vi": "Hệ thống không gọi AI service và không trừ quota."
+          }
+        ]
+      },
+      {
+        "id": "AC-006",
+        "given": {
+          "en": "The Regenerate request has been accepted and quota has been deducted.",
+          "vi": "Request Tạo lại đã được chấp nhận và đã trừ quota."
+        },
+        "when": {
+          "en": "The AI Job fails after all retries and produces no valid output image.",
+          "vi": "AI Job thất bại sau toàn bộ retry và không tạo được ảnh output hợp lệ."
+        },
+        "then": {
+          "en": "The system creates no new History record.",
+          "vi": "Hệ thống không tạo History record mới."
+        },
+        "and": [
+          {
+            "en": "The system refunds exactly 01 daily greeting card generation quota use and 01 card generation use against the flower design recorded for that AI Job.",
+            "vi": "Hệ thống hoàn lại đúng 01 lượt quota tạo thiệp trong ngày và 01 lượt generate thiệp theo mẫu hoa đã ghi nhận cho AI Job đó."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CARD-US-004",
+    "title": {
+      "en": "Reuse Greeting Card from History",
+      "vi": "Khách hàng chọn thiệp từ History cho Checkout"
+    },
+    "statement": {
+      "en": "As a signed-in customer completing Checkout, I want to select a previously generated card from History, so that I can use it for Checkout without calling AI to generate it again.",
+      "vi": "Là một khách hàng đã đăng nhập và đang thực hiện Checkout, tôi muốn chọn lại một thiệp đã tạo trong History, để sử dụng thiệp đó cho Checkout mà không phải gọi AI tạo lại."
+    },
+    "acceptanceCriteria": [
+      {
+        "id": "AC-001",
+        "given": {
+          "en": "The card has a valid History record.",
+          "vi": "thiệp đã có History record hợp lệ"
+        },
+        "when": {
+          "en": "The customer selects the card for Checkout.",
+          "vi": "khách hàng chọn thiệp cho Checkout"
+        },
+        "then": {
+          "en": "The system does not call AI.",
+          "vi": "hệ thống không gọi AI"
+        },
+        "and": [
+          {
+            "en": "No image is copied.",
+            "vi": "không sao chép ảnh"
+          },
+          {
+            "en": "No new History record is created.",
+            "vi": "không tạo History record mới"
+          },
+          {
+            "en": "Quota is unchanged.",
+            "vi": "không thay đổi quota."
+          }
+        ],
+        "title": {
+          "en": "No AI call or quota impact",
+          "vi": "Không gọi AI và không ảnh hưởng quota"
+        }
+      },
+      {
+        "id": "AC-002",
+        "given": {
+          "en": "The card was linked to one or more Orders, belongs to the current customer, was generated from the same flower design as Checkout, and its image file remains available.",
+          "vi": "Thiệp đã từng liên kết với một hoặc nhiều Order, thuộc khách hàng hiện tại, được tạo từ đúng mẫu hoa của Checkout và file ảnh còn khả dụng."
+        },
+        "when": {
+          "en": "The customer selects the card for a new Checkout.",
+          "vi": "khách hàng chọn thiệp cho Checkout mới"
+        },
+        "then": {
+          "en": "The system still allows selection if the card belongs to the customer and the file remains available.",
+          "vi": "hệ thống vẫn cho phép chọn nếu thiệp thuộc khách hàng và file còn khả dụng"
+        },
+        "and": [
+          {
+            "en": "Previous Orders and associations are unchanged.",
+            "vi": "các Order và liên kết trước đó không bị thay đổi."
+          }
+        ],
+        "title": {
+          "en": "Reuse a previously ordered card",
+          "vi": "Tái sử dụng thiệp đã từng đặt hàng"
+        }
+      },
+      {
+        "id": "AC-003",
+        "given": {
+          "en": "The card's source Template is no longer available, but the card belongs to the same flower design as Checkout and the image file remains valid.",
+          "vi": "Template nguồn của thiệp đã ngừng khả dụng nhưng thiệp thuộc đúng mẫu hoa của Checkout và file ảnh còn hợp lệ."
+        },
+        "when": {
+          "en": "The customer selects the card again.",
+          "vi": "Khách hàng chọn lại thiệp."
+        },
+        "then": {
+          "en": "The system still allows the card to be attached to Checkout.",
+          "vi": "Hệ thống vẫn cho phép gắn thiệp vào Checkout."
+        },
+        "and": [],
+        "title": {
+          "en": "Source Template no longer available",
+          "vi": "Template nguồn không còn khả dụng"
+        }
+      },
+      {
+        "id": "AC-004",
+        "given": {
+          "en": "A History record still exists but the image file is missing or corrupt.",
+          "vi": "History record còn tồn tại nhưng file ảnh mất hoặc hỏng"
+        },
+        "when": {
+          "en": "The customer selects the card.",
+          "vi": "khách hàng chọn thiệp"
+        },
+        "then": {
+          "en": "The system does not attach the card to Checkout.",
+          "vi": "hệ thống không gắn thiệp vào Checkout"
+        },
+        "and": [
+          {
+            "en": "The system displays “Image no longer available.”",
+            "vi": "hiển thị “Ảnh không còn khả dụng.”"
+          }
+        ],
+        "title": {
+          "en": "Image file no longer available",
+          "vi": "File ảnh không còn khả dụng"
+        }
+      },
+      {
+        "id": "AC-005",
+        "given": {
+          "en": "The card does not belong to the current customer or was generated from a different flower design than the Checkout flower design.",
+          "vi": "Thiệp không thuộc khách hàng hiện tại hoặc được tạo từ mẫu hoa khác với mẫu hoa của Checkout."
+        },
+        "when": {
+          "en": "The customer sends a card selection request using an ID or direct URL.",
+          "vi": "Khách hàng gửi request chọn thiệp bằng ID hoặc URL trực tiếp."
+        },
+        "then": {
+          "en": "The backend rejects the request.",
+          "vi": "backend từ chối"
+        },
+        "and": [
+          {
+            "en": "The system does not attach the card to Checkout.",
+            "vi": "Hệ thống không gắn thiệp vào Checkout."
+          },
+          {
+            "en": "The system returns no image or sensitive metadata.",
+            "vi": "Hệ thống không trả ảnh hoặc metadata nhạy cảm."
+          }
+        ],
+        "title": {
+          "en": "Ownership",
+          "vi": "Ownership"
+        }
+      },
+      {
+        "id": "AC-006",
+        "given": {
+          "en": "The customer selects a valid card for Checkout.",
+          "vi": "Khách hàng chọn một thiệp hợp lệ cho Checkout."
+        },
+        "when": {
+          "en": "The card selection request is sent repeatedly.",
+          "vi": "Request chọn thiệp bị gửi lặp lại."
+        },
+        "then": {
+          "en": "The backend handles the request idempotently.",
+          "vi": "Backend xử lý idempotent."
+        },
+        "and": [
+          {
+            "en": "No multiple temporary associations are created for the same card in Checkout.",
+            "vi": "Không tạo nhiều liên kết tạm cho cùng một thiệp trong Checkout."
+          },
+          {
+            "en": "History and quota are unchanged.",
+            "vi": "Không thay đổi History hoặc quota."
+          }
+        ],
+        "title": {
+          "en": "Duplicate card selection request",
+          "vi": "Request chọn thiệp bị gửi trùng"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ADM-US-001",
+    "title": {
+      "en": "Configure Handwritten Card Surcharge",
+      "vi": "Admin thêm cấu hình phụ phí thiệp viết tay"
+    },
+    "statement": {
+      "en": "As an Admin authorized to manage card price configurations, I want to add a handwriting surcharge configuration by word-count range, so that the system can determine the correct surcharge for Calligraphy cards.",
+      "vi": "Là một Admin có quyền quản lý cấu hình giá thiệp, tôi muốn thêm cấu hình phụ phí thiệp viết tay theo khoảng số lượng từ để hệ thống có thể xác định đúng phụ phí cho thiệp Calligraphy."
+    },
+    "acceptanceCriteria": [
+      {
+        "id": "AC-001",
+        "given": {
+          "en": "The Admin enters valid data and the word-count range does not overlap another Active configuration.",
+          "vi": "Admin nhập dữ liệu hợp lệ và khoảng số lượng từ không chồng lấn với cấu hình Active khác."
+        },
+        "when": {
+          "en": "The Admin selects Active status and saves.",
+          "vi": "Admin chọn trạng thái Active và lưu."
+        },
+        "then": {
+          "en": "The system creates a new configuration in Core Database.",
+          "vi": "Hệ thống tạo cấu hình mới trong Core Database."
+        },
+        "and": [
+          {
+            "en": "The configuration has `isDelete = false`.",
+            "vi": "Cấu hình có `isDelete = false`."
+          },
+          {
+            "en": "The system displays a successful creation message.",
+            "vi": "Hệ thống thông báo thêm mới thành công."
+          }
+        ]
+      },
+      {
+        "id": "AC-002",
+        "given": {
+          "en": "The Admin enters valid data.",
+          "vi": "Admin nhập dữ liệu hợp lệ."
+        },
+        "when": {
+          "en": "The Admin selects Inactive status and saves.",
+          "vi": "Admin chọn trạng thái Inactive và lưu."
+        },
+        "then": {
+          "en": "The system creates a new configuration in Inactive status.",
+          "vi": "Hệ thống tạo cấu hình mới ở trạng thái Inactive."
+        },
+        "and": [
+          {
+            "en": "The configuration has `isDelete = false`.",
+            "vi": "Cấu hình có `isDelete = false`."
+          },
+          {
+            "en": "The configuration is not used to determine the surcharge for new Calligraphy cards.",
+            "vi": "Cấu hình không được sử dụng để xác định phụ phí cho thiệp Calligraphy mới."
+          }
+        ]
+      },
+      {
+        "id": "AC-003",
+        "given": {
+          "en": "The Admin is adding a handwriting surcharge configuration.",
+          "vi": "Admin đang thêm cấu hình phụ phí thiệp viết tay."
+        },
+        "when": {
+          "en": "The starting word count is greater than the ending word count.",
+          "vi": "Số lượng từ bắt đầu lớn hơn số lượng từ kết thúc."
+        },
+        "then": {
+          "en": "The system must not create the configuration.",
+          "vi": "Hệ thống không được tạo cấu hình."
+        },
+        "and": [
+          {
+            "en": "The system displays an appropriate error.",
+            "vi": "Hệ thống hiển thị lỗi phù hợp."
+          }
+        ]
+      },
+      {
+        "id": "AC-004",
+        "given": {
+          "en": "An Active configuration with `isDelete = false` already exists.",
+          "vi": "Đã tồn tại một cấu hình Active có `isDelete = false`."
+        },
+        "when": {
+          "en": "The Admin creates a new Active configuration with an overlapping word-count range.",
+          "vi": "Admin tạo cấu hình Active mới có khoảng số lượng từ chồng lấn."
+        },
+        "then": {
+          "en": "The system must not create the configuration.",
+          "vi": "Hệ thống không được tạo cấu hình."
+        },
+        "and": [
+          {
+            "en": "The system must report the overlapping word-count range.",
+            "vi": "Hệ thống phải thông báo khoảng số lượng từ bị chồng lấn."
+          },
+          {
+            "en": "The system must display the conflicting Active configuration range so the Admin can identify and adjust the data.",
+            "vi": "Hệ thống phải hiển thị khoảng cấu hình Active đang gây chồng lấn để Admin có thể xác định và điều chỉnh dữ liệu."
+          }
+        ]
+      },
+      {
+        "id": "AC-005",
+        "given": {
+          "en": "The Admin is adding a handwriting surcharge configuration.",
+          "vi": "Admin đang thêm cấu hình phụ phí thiệp viết tay."
+        },
+        "when": {
+          "en": "The surcharge price is invalid or less than 0.",
+          "vi": "Giá phụ phí không hợp lệ hoặc nhỏ hơn 0."
+        },
+        "then": {
+          "en": "The system must not create the configuration.",
+          "vi": "Hệ thống không được tạo cấu hình."
+        },
+        "and": [
+          {
+            "en": "The system displays an appropriate error.",
+            "vi": "Hệ thống hiển thị lỗi phù hợp."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ADM-US-002",
+    "title": {
+      "en": "Manage Mockup Availability",
+      "vi": "Admin chuyển trạng thái Mockup"
+    },
+    "statement": {
+      "en": "As an Admin authorized to manage Mockups, I want to switch Mockups between Active and Inactive, so that I can control which Mockups may be displayed to customers during flower design initialization.",
+      "vi": "Là một Admin có quyền quản lý Mockup, tôi muốn chuyển trạng thái Mockup giữa Hoạt động và Không hoạt động để kiểm soát Mockup nào được phép hiển thị cho khách hàng trong quy trình khởi tạo mẫu hoa."
+    },
+    "acceptanceCriteria": [
+      {
+        "id": "AC-001",
+        "given": {
+          "en": "The Mockup is Inactive.",
+          "vi": "Mockup đang ở trạng thái Không hoạt động."
+        },
+        "when": {
+          "en": "The customer accesses the Mockup selection step in flower design initialization.",
+          "vi": "Khách hàng truy cập bước chọn Mockup trong quy trình khởi tạo mẫu hoa."
+        },
+        "then": {
+          "en": "The system must not display that Mockup in the available Mockup list.",
+          "vi": "Hệ thống không được hiển thị Mockup đó trong danh sách Mockup khả dụng."
+        },
+        "and": []
+      },
+      {
+        "id": "AC-002",
+        "given": {
+          "en": "The customer selected a Mockup while it was Active.",
+          "vi": "Khách hàng đã chọn một Mockup khi Mockup còn Hoạt động."
+        },
+        "when": {
+          "en": "The customer selects “Complete”.",
+          "vi": "Khách hàng chọn “Hoàn thành”."
+        },
+        "then": {
+          "en": "The system must recheck the Mockup status from Core Database.",
+          "vi": "Hệ thống phải kiểm tra lại trạng thái Mockup từ Core Database."
+        },
+        "and": [
+          {
+            "en": "The Mockup was switched to Inactive before the customer completed the request.",
+            "vi": "Mockup được chuyển sang Không hoạt động trước khi khách hàng hoàn thành yêu cầu."
+          },
+          {
+            "en": "A request must not be created with the Inactive Mockup.",
+            "vi": "Không được tạo yêu cầu với Mockup đã Không hoạt động."
+          },
+          {
+            "en": "The customer must be asked to select another Mockup.",
+            "vi": "Phải yêu cầu khách hàng chọn Mockup khác."
+          }
+        ]
+      },
+      {
+        "id": "AC-003",
+        "given": {
+          "en": "The user does not have Mockup management permission.",
+          "vi": "Người dùng không có quyền quản lý Mockup."
+        },
+        "when": {
+          "en": "The user sends a Mockup status change request.",
+          "vi": "Người dùng gửi yêu cầu chuyển trạng thái Mockup."
+        },
+        "then": {
+          "en": "The system must reject the request.",
+          "vi": "Hệ thống phải từ chối yêu cầu."
+        },
+        "and": [
+          {
+            "en": "The Mockup status must not change.",
+            "vi": "Không được thay đổi trạng thái Mockup."
+          },
+          {
+            "en": "The system must display an appropriate message.",
+            "vi": "Hệ thống phải hiển thị thông báo phù hợp."
+          }
+        ]
+      },
+      {
+        "id": "AC-004",
+        "given": {
+          "en": "The system has only 01 Active Mockup that has not been soft-deleted.",
+          "vi": "hệ thống chỉ còn 01 Mockup đang Hoạt động và chưa bị xóa mềm."
+        },
+        "when": {
+          "en": "The Admin confirms switching that Mockup to Inactive.",
+          "vi": "Admin xác nhận chuyển Mockup đó sang Không hoạt động."
+        },
+        "then": {
+          "en": "The system does not update the Mockup status.",
+          "vi": "Hệ thống không cập nhật trạng thái Mockup."
+        },
+        "and": [
+          {
+            "en": "The Mockup remains Active.",
+            "vi": "Mockup giữ nguyên trạng thái Hoạt động."
+          },
+          {
+            "en": "The system displays a message that at least 01 Active Mockup is required for customers to create flower designs.",
+            "vi": "hệ thống hiển thị thông báo cần có ít nhất 01 Mockup Hoạt động để khách hàng có thể tạo mẫu hoa."
+          }
+        ],
+        "title": {
+          "en": "Prevent deactivation of the last Active Mockup",
+          "vi": "Không cho chuyển Mockup Hoạt động cuối cùng sang Không hoạt động"
+        }
       }
     ]
   }
 ];
 
 function escapeHtml(value) {
-  return String(value).replace(/[&<>'"]/g, (character) => ({
+  return String(value).replace(/[&<>'"]/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
   })[character]);
-}
-
-function formatScenarioLine(value) {
-  const match = /^(Given|When|Then)\s+([\s\S]+)$/.exec(value);
-  if (!match) return escapeHtml(value);
-  return `<strong>${escapeHtml(match[1])}</strong> <span>${escapeHtml(match[2])}</span>`;
-}
-
-function formatValue(value) {
-  if (Array.isArray(value)) {
-    if (value.length && value.every(item => item && typeof item === 'object' && 'given' in item)) {
-      return `<ol class="acceptance-criteria">${value.map(item => `
-        <li class="acceptance-criterion"><strong>${escapeHtml(item.title)}</strong>
-          <ul><li>${formatScenarioLine(item.given)}</li><li>${formatScenarioLine(item.when)}</li><li>${formatScenarioLine(item.then)}</li></ul>
-        </li>`).join('')}</ol>`;
-    }
-    if (value.length && value.every(item => item && typeof item === 'object' && 'id' in item)) {
-      return `<ul class="requirement-rules">${value.map(item => `<li><strong><code>${escapeHtml(item.id)}</code></strong> <span>${escapeHtml(item.text)}</span></li>`).join('')}</ul>`;
-    }
-    return `<ul>${value.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
-  }
-  return escapeHtml(value);
 }
 
 function renderRequirements() {
   const root = document.querySelector('#requirements-root');
   if (!root) return;
-
-  const labels = {
-    story: 'User Story', criteria: 'Acceptance Criteria', rules: 'Business Rules'
+  const localized = value => '<span data-text-vi="' + escapeHtml(value.vi) + '">' + escapeHtml(value.en) + '</span>';
+  const clause = (label, value) => '<li><strong>' + label + '</strong>' + localized(value) + '</li>';
+  const renderStory = story => {
+    const panelId = story.id + "-criteria";
+    const criteria = story.acceptanceCriteria.map(ac => {
+      const clauses = clause('Given', ac.given) + clause('When', ac.when) + clause('Then', ac.then)
+        + ac.and.map(value => clause('And', value)).join('');
+      return '<li class="acceptance-criterion"><h5><code>' + escapeHtml(ac.id) + '</code>'
+        + (ac.title ? localized(ac.title) : '') + '</h5><ul class="scenario-clauses">' + clauses + '</ul></li>';
+    }).join('');
+    return '<article class="requirement-card"><div class="requirement-card-heading"><code class="requirement-id">'
+      + escapeHtml(story.id) + '</code><h4 class="requirement-title">' + localized(story.title) + '</h4></div>'
+      + '<p class="requirement-statement">' + localized(story.statement) + '</p>'
+      + '<button class="requirement-trigger" type="button" aria-expanded="false" aria-controls="' + panelId + '">'
+      + '<span>Acceptance Criteria</span><span class="criteria-count">' + story.acceptanceCriteria.length + '</span>'
+      + '<span class="requirement-icon" aria-hidden="true">+</span></button>'
+      + '<div class="requirement-panel" id="' + panelId + '" hidden><ol class="acceptance-criteria">' + criteria + '</ol></div></article>';
   };
-
-  root.innerHTML = requirementGroups.map((group, groupIndex) => `
-    <section class="requirement-group ${group.group}-requirements" id="${group.group}-requirements" role="tabpanel" aria-labelledby="requirements-tab-${group.group}" tabindex="0">
-      ${!group.items.some(item => item.featureGroup) ? `<div class="requirement-group-heading">
-        <h3 id="${group.group}-requirements-title">${group.title}</h3>
-      </div>` : ''}
-      ${group.items.map((item, itemIndex) => {
-        const panelId = `${group.group}-requirement-${groupIndex}-${itemIndex}`;
-        const fields = Object.entries(labels).map(([key, label]) => `
-          <div class="requirement-field"><dt>${label}</dt><dd>${formatValue(item[key])}${key === 'rules' && item.rulesNote ? `<p class="requirement-rules-note">${escapeHtml(item.rulesNote)}</p>` : ''}</dd></div>
-        `).join('');
-        return `
-          ${item.featureGroup && item.featureGroup !== group.items[itemIndex - 1]?.featureGroup ? `<h4 class="requirement-feature-heading">${escapeHtml(item.featureGroup)}</h4>` : ''}
-          <article class="requirement-card">
-            <button class="requirement-trigger" type="button" aria-expanded="false" aria-controls="${panelId}">
-              <span class="requirement-id"><code>${escapeHtml(item.id)}</code></span>
-              <span class="requirement-title">${escapeHtml(item.title || item.story)}</span>
-              <span class="requirement-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="requirement-panel" id="${panelId}" hidden>
-              ${item.note ? `<p class="requirement-story-note">${escapeHtml(item.note)}</p>` : ''}
-              <dl class="requirement-fields">${fields}</dl>
-            </div>
-          </article>`;
-      }).join('')}
-    </section>`).join('');
-
-  root.querySelectorAll('.requirement-trigger').forEach((trigger) => {
+  const groups = [{ key: 'ai', prefix: 'AI-' }, { key: 'card', prefix: 'CARD-' }, { key: 'admin', prefix: 'ADM-' }];
+  root.innerHTML = groups.map(({ key, prefix }, index) => {
+    const stories = requirementStories.filter(story => story.id.startsWith(prefix)).map(renderStory).join('');
+    return '<section id="requirements-' + key + '" role="tabpanel" aria-labelledby="requirements-tab-' + key
+      + '" tabindex="0"' + (index ? ' hidden' : '') + '>' + stories + '</section>';
+  }).join('');
+  root.querySelectorAll('.requirement-trigger').forEach(trigger => {
     trigger.addEventListener('click', () => {
       const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
       trigger.setAttribute('aria-expanded', String(!expanded));
-      panel.hidden = expanded;
+      document.getElementById(trigger.getAttribute('aria-controls')).hidden = expanded;
     });
   });
 }

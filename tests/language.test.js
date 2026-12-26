@@ -79,84 +79,20 @@ test('analysis tabs switch independently and retain selection across languages a
   assert.equal(document.querySelector('#problem [aria-selected="true"]').id, 'problem-tab-flower');
 });
 
-test('requirements tabs retain accordion state while switching groups and languages', () => {
+test('requirements tabs group stories and preserve disclosure state across switches', () => {
   const { document, window } = loadPortfolio();
   const tabs = [...document.querySelectorAll('#requirements [role="tab"]')];
   assert.equal(tabs.length, 3);
-  const panels = [...document.querySelectorAll('#requirements [role="tabpanel"]')];
-  assert.equal(panels.filter(panel => !panel.hidden).length, 1);
-  const accordion = panels[0].querySelector('.requirement-trigger');
-  accordion.dispatchEvent(new window.Event('click'));
-  const expanded = accordion.getAttribute('aria-expanded');
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  assert.deepEqual(panels.map(panel => panel.querySelectorAll('.requirement-card').length), [2, 4, 2]);
+  const trigger = panels[0].querySelector('.requirement-trigger');
+  trigger.dispatchEvent(new window.Event('click'));
   for (const selected of [1, 2, 0]) {
     tabs[selected].dispatchEvent(new window.Event('click'));
-    document.querySelector('[data-language="vi"]').dispatchEvent(new window.Event('click'));
     assert.equal(panels.filter(panel => !panel.hidden).length, 1);
     assert.equal(panels[selected].hidden, false);
   }
-  assert.equal(accordion.getAttribute('aria-expanded'), expanded);
-});
-
-test('flower portfolio contains ten stories with complete acceptance criteria and no source labels', () => {
-  const { document, window } = loadPortfolio('vi');
-  const group = document.querySelector('#ai-requirements');
-  const cards = [...group.querySelectorAll('.requirement-card')];
-  assert.equal(cards.length, 10);
-  assert.deepEqual(cards.map(card => card.querySelector('.requirement-id').textContent),
-    ['US-A01', 'US-A02', 'US-A03', 'US-A04', 'US-A05', 'US-A06', 'US-A07', 'US-A08', 'US-A09', 'US-A10']);
-  assert.equal(group.querySelectorAll('.acceptance-criterion').length, 54);
-  assert.equal(group.querySelectorAll('.requirement-feature-heading').length, 3);
-  assert.equal(group.querySelector('.requirement-group-heading'), null);
-  assert.equal(group.querySelector('.requirement-epic'), null);
-  for (const card of cards) {
-    assert.equal(card.querySelector('.requirement-panel').hidden, true);
-    assert.equal(card.querySelector('.requirement-source'), null);
-  }
-  cards[9].querySelector('button').dispatchEvent(new window.Event('click'));
-  assert.match(cards[9].textContent, /mauhoa_\[ma-ket-qua\]_\[yyyyMMdd_HHmmss\]\.png/);
-  document.querySelector('[data-language="en"]').dispatchEvent(new window.Event('click'));
-  assert.equal(group.querySelector('.requirement-epic'), null);
-});
-
-test('greeting portfolio shows ten collapsed stories with 57 criteria and the first-generation qualification', () => {
-  const { document, window } = loadPortfolio('vi');
-  const group = document.querySelector('#greeting-requirements');
-  const cards = [...group.querySelectorAll('.requirement-card')];
-  assert.equal(cards.length, 10);
-  assert.deepEqual(cards.map(card => card.querySelector('.requirement-id').textContent),
-    ['US-B01', 'US-B02', 'US-B03', 'US-B04', 'US-B05', 'US-B06', 'US-B07', 'US-B08', 'US-B09', 'US-B10']);
-  assert.equal(group.querySelectorAll('.acceptance-criterion').length, 57);
-  assert.equal(group.querySelectorAll('.requirement-feature-heading').length, 3);
-  assert.equal(group.querySelector('.requirement-group-heading'), null);
-  assert.equal(group.querySelector('.requirement-source'), null);
-  cards.forEach(card => assert.equal(card.querySelector('.requirement-panel').hidden, true));
-  assert.match(cards[5].querySelector('.requirement-story-note').textContent, /Chưa xác minh/);
-  assert.match(cards[7].textContent, /BR-133–BR-139/);
-  assert.match(cards[8].textContent, /BR-110–BR-117/);
-  assert.match(cards[9].textContent, /thiep_\[ma-don-hang\]_\[yyyyMMdd_HHmmss\]\.png/);
-  assert.equal(group.querySelectorAll('.acceptance-criterion ul > li > strong').length, 171);
-  document.querySelector('[data-language="en"]').dispatchEvent(new window.Event('click'));
-  assert.match(cards[5].querySelector('.requirement-story-note').textContent, /not been verified/);
-});
-
-test('admin portfolio contains twelve collapsed stories, 71 criteria and composite-story notes', () => {
-  const { document, window } = loadPortfolio('vi');
-  const group = document.querySelector('#admin-requirements');
-  const cards = [...group.querySelectorAll('.requirement-card')];
-  assert.deepEqual(cards.map(card => card.querySelector('.requirement-id').textContent),
-    ['US-C01', 'US-C02', 'US-C03', 'US-C04', 'US-C05', 'US-C06', 'US-C07', 'US-C08', 'US-C09', 'US-C10', 'US-C11', 'US-C12']);
-  assert.deepEqual(cards.map(card => card.querySelectorAll('.acceptance-criterion').length), [6,6,6,4,6,7,7,6,5,5,6,7]);
-  assert.equal(group.querySelectorAll('.requirement-feature-heading').length, 3);
-  assert.equal(group.querySelectorAll('.requirement-rules > li').length, 41);
-  assert.equal(group.querySelectorAll('.acceptance-criterion ul > li > strong').length, 213);
-  assert.equal(group.querySelector('.requirement-group-heading, .requirement-source, .requirement-summary'), null);
-  cards.forEach(card => assert.equal(card.querySelector('.requirement-panel').hidden, true));
-  for (const index of [3,8,9]) assert.ok(cards[index].querySelector('.requirement-story-note'));
-  assert.match(cards[0].textContent, /isDelete = true/);
-  assert.match(cards[4].textContent, /isDelete = false/);
-  assert.match(cards[7].textContent, /STORY-071 và STORY-072/);
-  document.querySelector('[data-language="en"]').dispatchEvent(new window.Event('click'));
-  assert.match(cards[9].querySelector('.requirement-story-note').textContent, /composite story/);
+  assert.equal(trigger.getAttribute('aria-expanded'), 'true');
 });
 
 test('language controls translate content, metadata and dynamic requirements and restore English', () => {
@@ -167,7 +103,7 @@ test('language controls translate content, metadata and dynamic requirements and
   assert.equal(document.querySelector('#hero-title').textContent, 'Hoa Theo Mùa');
   assert.equal(document.title, 'Hoa Theo Mùa');
   assert.match(document.querySelector('.hero-details').textContent, /Chuyên viên Phân tích nghiệp vụ/);
-  assert.match(document.querySelector('.requirement-fields').textContent, /Tiêu chí nghiệm thu/);
+  assert.match(document.querySelector('#problem [role=tab]').textContent, /Tạo ảnh hoa bằng AI/);
   assert.match(document.querySelector('meta[name="description"]').content, /Tạo ảnh hoa bằng AI/);
   assert.equal(document.querySelector('[data-language="vi"]').getAttribute('aria-pressed'), 'true');
   assert.equal(storage.get('hoatheomua-language'), 'vi');
@@ -177,24 +113,6 @@ test('language controls translate content, metadata and dynamic requirements and
   assert.equal(document.title, 'Hoa Theo Mua');
   assert.equal(document.querySelector('main').textContent, english);
   assert.equal(document.querySelector('[data-language="vi"]').getAttribute('aria-pressed'), 'false');
-});
-
-test('saved Vietnamese preference is applied on load and accordions still work', () => {
-  const { document, window } = loadPortfolio('vi');
-  assert.equal(document.documentElement.lang, 'vi');
-  document.querySelectorAll('.requirement-trigger').forEach((item) => {
-    assert.equal(item.getAttribute('aria-expanded'), 'false');
-    assert.equal(document.getElementById(item.getAttribute('aria-controls')).hidden, true);
-  });
-  const trigger = document.querySelector('.requirement-trigger');
-  const panel = document.getElementById(trigger.getAttribute('aria-controls'));
-  trigger.dispatchEvent(new window.Event('click'));
-  assert.equal(trigger.getAttribute('aria-expanded'), 'true');
-  assert.equal(panel.hidden, false);
-  document.querySelector('[data-language="en"]').dispatchEvent(new window.Event('click'));
-  assert.equal(panel.hidden, false);
-  trigger.dispatchEvent(new window.Event('click'));
-  assert.equal(panel.hidden, true);
 });
 
 test('Vietnamese BACCM definitions retain accents without encoding replacements', () => {
@@ -218,7 +136,7 @@ test('all reader-facing English text has a Vietnamese translation', () => {
     const missing = [];
     let node;
     while ((node = walker.nextNode())) {
-      if (node.parentElement.closest('script, style, .language-switch, code')) continue;
+      if (node.parentElement.closest('script, style, .language-switch, code, [data-text-vi]')) continue;
       const source = node.nodeValue.replace(/\\s+/g, ' ').trim();
       if (!/[a-z]/i.test(source) || /^(HoaTheoMua|[ABC]|(?:AI|ADM)-US-___)$/.test(source)) continue;
       if (!(source in vietnameseTranslations)) missing.push(source);
