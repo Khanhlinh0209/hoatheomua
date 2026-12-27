@@ -258,6 +258,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
   margin-block: 0 2rem;
 }
 .experience-hero .hero-heading-group > .eyebrow { margin-bottom: 1rem; }
+.experience-hero .hero-heading-group > .hero-subtitle {
+  margin: -0.65rem 0 1.4rem;
+  color: var(--ai-accent);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
 .experience-hero .hero-details { margin: 0; }
 .experience-hero .hero-details > div {
   display: grid;
