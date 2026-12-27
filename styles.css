@@ -484,3 +484,45 @@ html[lang] .experience-hero .hero-subtitle {
   .experience-hero .hero-footer { gap: 1rem; }
   .experience-hero .hero-footer p { font-size: .62rem; letter-spacing: .025em; }
 }
+
+.portfolio-editorial {
+  margin: 2rem 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.portfolio-editorial .editorial-label {
+  margin: 0 0 .5rem;
+  font: 600 .7rem/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.portfolio-editorial h3 { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+.portfolio-editorial h4 { margin: 0 0 .6rem; font: 600 1rem/1.5 var(--sans); }
+.portfolio-editorial p:not(.editorial-label), .portfolio-editorial li {
+  font: 400 .925rem/1.65 var(--sans);
+}
+.editorial-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.analysis-process { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.analysis-process summary { cursor: pointer; font: 600 .95rem/1.5 var(--sans); }
+.analysis-process li + li { margin-top: .35rem; }
+.decision-list { margin-top: 1rem; border-top: 1px solid var(--line); }
+.decision-list details { border-bottom: 1px solid var(--line); }
+.decision-list summary { padding: .9rem .25rem; cursor: pointer; font: 600 .95rem/1.5 var(--sans); }
+.decision-list summary:focus-visible, .portfolio-editorial a:focus-visible {
+  outline: 2px solid var(--ai-accent);
+  outline-offset: 3px;
+}
+.decision-body { padding: 0 .25rem .75rem 1.25rem; }
+.decision-body .decision-reference, .related-rules { font-size: .75rem; }
+.screen-context { margin-bottom: 1rem; font: 400 .875rem/1.6 var(--sans); }
+.process-note { color: var(--muted); font: 400 .875rem/1.6 var(--sans); }
+#requirements .related-rules { color: rgba(255,255,255,.75); font: 400 .75rem/1.6 var(--sans); }
+#requirements .related-rules a { color: var(--gold); text-underline-offset: .2em; }
+.acceptance-criterion, tr[id^="rule-br-"] { scroll-margin-top: 5rem; }
+@media (max-width: 760px) {
+  .editorial-columns { grid-template-columns: 1fr; gap: .75rem; }
+}

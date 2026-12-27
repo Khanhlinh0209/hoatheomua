@@ -1,5 +1,7 @@
 // English source text stays in index.html and script.js. Add its Vietnamese translation here.
 const vietnameseTranslations = {
+  "Project Summary": "Tổng kết dự án",
+  "Business Analyst Intern": "Thực tập sinh Business Analyst",
   "Select a card before payment": "Lựa chọn thiệp trước khi thanh toán",
   "Card selection dialog with greeting, size, templates, uploaded images and a Complete button": "Hộp thoại lựa chọn thiệp với lời chúc, kích thước, mẫu thiệp, ảnh tải lên và nút Hoàn thành",
   "Checkout before selecting a card": "Thanh toán khi chưa chọn thiệp",

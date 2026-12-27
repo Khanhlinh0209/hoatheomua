@@ -102,7 +102,7 @@ test('language controls translate content, metadata and dynamic requirements and
   assert.equal(document.documentElement.lang, 'vi');
   assert.equal(document.querySelector('#hero-title').textContent, 'Hoa Theo Mùa');
   assert.equal(document.title, 'Hoa Theo Mùa');
-  assert.match(document.querySelector('.hero-details').textContent, /Chuyên viên Phân tích nghiệp vụ/);
+  assert.match(document.querySelector('.hero-details').textContent, /Thực tập sinh Business Analyst/);
   assert.match(document.querySelector('#problem [role=tab]').textContent, /Tạo ảnh hoa bằng AI/);
   assert.match(document.querySelector('meta[name="description"]').content, /Tạo ảnh hoa bằng AI/);
   assert.equal(document.querySelector('[data-language="vi"]').getAttribute('aria-pressed'), 'true');
@@ -144,4 +144,28 @@ test('all reader-facing English text has a Vietnamese translation', () => {
     return missing;
   })()`, context);
   assert.equal(JSON.stringify(missing), '[]');
+});
+
+test('related rules link to the correct hidden panels', () => {
+  const { document, window } = loadPortfolio();
+  assert.equal(document.querySelectorAll('.requirement-card').length, 8);
+  assert.equal(document.querySelectorAll('.acceptance-criterion').length, 46);
+  const ruleLink = document.querySelector('#requirements-ai .related-rules a');
+  ruleLink.dispatchEvent(new window.Event('click', { bubbles: true }));
+  assert.equal(document.querySelector('#analysis-tab-flower').getAttribute('aria-selected'), 'true');
+  assert.ok(document.getElementById(ruleLink.getAttribute('href').slice(1)));
+});
+
+test('card editing uses the purchased range and generation starts manually in both languages', () => {
+  const { document, window } = loadPortfolio();
+  assert.match(document.querySelector('#CARD-US-003-AC-004').textContent, /within the selected and paid range/);
+  assert.match(document.querySelector('#CARD-US-003-AC-005').textContent, /outside the selected and paid range/);
+  assert.match(document.querySelector('#CARD-US-002-AC-003').textContent, /starts AI card creation manually/);
+  assert.match(document.querySelector('#CARD-US-002-AC-003').textContent, /first generation counts toward the daily quota/);
+  assert.match(document.querySelector('#rule-br-048').textContent, /not allowed when it is exhausted/);
+  document.querySelector('[data-language="vi"]').dispatchEvent(new window.Event('click'));
+  assert.match(document.querySelector('#CARD-US-003-AC-004').textContent, /nằm trong khoảng đã chọn và thanh toán/);
+  assert.match(document.querySelector('#CARD-US-003-AC-005').textContent, /nằm ngoài khoảng đã chọn và thanh toán/);
+  assert.match(document.querySelector('#CARD-US-002-AC-003').textContent, /tự nhấn tạo thiệp/);
+  assert.match(document.querySelector('#CARD-US-002-AC-003').textContent, /không được thực hiện nếu đã hết lượt/);
 });

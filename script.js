@@ -166,8 +166,8 @@ const requirementStories = [
         },
         "and": [
           {
-            "en": "AI must attempt to match the flower components, quantities, bouquet style, layout or setting of the input data and selected Mockup as closely as possible.",
-            "vi": "AI phải cố gắng tạo kết quả bám sát thành phần hoa, số lượng, kiểu bó, bố cục hoặc bối cảnh của dữ liệu đầu vào và Mockup đã chọn."
+            "en": "The input must include the selected flower components, quantities, bouquet style, and layout or setting from the input data and selected Mockup.",
+            "vi": "Đầu vào phải bao gồm thành phần hoa, số lượng, kiểu bó và bố cục hoặc bối cảnh từ dữ liệu đầu vào và Mockup đã chọn."
           },
           {
             "en": "The AI image is illustrative only and must not be used as official data to determine the components or material quantities of the flower customization request.",
@@ -197,6 +197,10 @@ const requirementStories = [
           {
             "en": "Rejected requests must not deduct additional AI generation credits.",
             "vi": "Các request bị từ chối không được trừ thêm lượt AI."
+          },
+          {
+            "en": "The Generate button is disabled after the first click while the request is processing.",
+            "vi": "Nút Tạo được vô hiệu hóa sau lần nhấn đầu tiên trong khi yêu cầu đang được xử lý."
           }
         ]
       },
@@ -207,8 +211,8 @@ const requirementStories = [
           "vi": "Request AI đã được chấp nhận và đã trừ 01 lượt AI."
         },
         "when": {
-          "en": "AI returns a valid output image, the system saves the image successfully, and the history record is created successfully.",
-          "vi": "AI trả về ảnh output hợp lệ, hệ thống lưu ảnh thành công và tạo bản ghi lịch sử thành công."
+          "en": "AI returns a valid output image.",
+          "vi": "AI trả về một ảnh kết quả hợp lệ."
         },
         "then": {
           "en": "The system saves exactly 01 flower design image for that generation.",
@@ -295,8 +299,8 @@ const requirementStories = [
             "vi": "Không trừ thêm lượt AI và AI Job tiếp tục giữ trạng thái \"Đang tạo\"."
           },
           {
-            "en": "Only if the Job still fails after the retries does the system change its status to Failed, refund 1 AI generation credit, and create no History item.",
-            "vi": "Chỉ khi vẫn thất bại sau các lần thử lại, hệ thống mới chuyển trạng thái AI Job thành \"Lỗi\", hoàn lại 1 lượt AI và không tạo History item."
+            "en": "If the Job still fails after the retries, its status changes to Failed. Refund and History behavior follow AC-005.",
+            "vi": "Nếu Job vẫn thất bại sau các lần thử lại, trạng thái chuyển thành Lỗi. Việc hoàn lượt và tạo History tuân theo AC-005."
           }
         ]
       },
@@ -320,8 +324,8 @@ const requirementStories = [
             "vi": "Nếu AI tạo được ảnh output hợp lệ, hệ thống vẫn gắn logo, lưu ảnh kết quả và tạo đúng 01 History item."
           },
           {
-            "en": "The system retains the recorded AI generation credit deduction.",
-            "vi": "Hệ thống giữ nguyên lượt AI đã ghi nhận."
+            "en": "For a successful Job, the system retains the credit deduction. If the Job fails after retries, the refund follows AC-005 and AC-007.",
+            "vi": "Nếu Job thành công, hệ thống giữ nguyên lượt đã trừ. Nếu Job thất bại sau retry, việc hoàn lượt tuân theo AC-005 và AC-007."
           }
         ]
       }
@@ -428,13 +432,13 @@ const requirementStories = [
           "vi": "Khách hàng chọn hình thức \"Viết tay\", Size, Mẫu thiệp và Nội dung thiệp hợp lệ."
         },
         "then": {
-          "en": "The system counts characters/words in the greeting card content according to the current rules.",
-          "vi": "Hệ thống đếm số lượng chữ/từ của Nội dung thiệp theo quy tắc hiện hành."
+            "en": "The system counts the words in the greeting card content.",
+            "vi": "Hệ thống đếm số từ trong nội dung thiệp."
         },
         "and": [
           {
-            "en": "The system identifies the Active handwriting surcharge configuration corresponding to the character/word count.",
-            "vi": "Hệ thống xác định cấu hình phụ phí viết tay Active tương ứng với số lượng chữ/từ."
+            "en": "The system identifies the Active handwriting surcharge configuration corresponding to the word count.",
+            "vi": "Hệ thống xác định cấu hình phụ phí viết tay Active tương ứng với số từ."
           },
           {
             "en": "The greeting card price equals the Size price plus the handwriting surcharge.",
@@ -571,8 +575,12 @@ const requirementStories = [
             "vi": "Hệ thống không coi cấu hình tại Checkout là một thiệp đã generate."
           },
           {
-            "en": "If the customer edits the greeting card content before AI generation, the edited content must not exceed the paid word count.",
-            "vi": "Nếu khách hàng chỉnh sửa Nội dung thiệp trước khi tạo AI, nội dung sau chỉnh sửa không được vượt quá số lượng từ đã thanh toán."
+            "en": "The customer starts AI card creation manually. The first generation counts toward the daily quota and is not allowed if the daily quota is exhausted.",
+            "vi": "Khách hàng tự nhấn tạo thiệp bằng AI. Lần tạo đầu tiên tính vào quota ngày và không được thực hiện nếu đã hết lượt trong ngày."
+          },
+          {
+            "en": "If the greeting is edited, its word count must remain within the selected and paid range.",
+            "vi": "Nếu chỉnh sửa lời chúc, số từ phải nằm trong khoảng đã chọn và thanh toán."
           }
         ]
       },
@@ -717,12 +725,12 @@ const requirementStories = [
           "vi": "Khách hàng chỉnh sửa Nội dung thiệp trước khi Tạo lại."
         },
         "when": {
-          "en": "The edited content has a word count less than or equal to the paid word count.",
-          "vi": "Nội dung sau chỉnh sửa có số lượng từ nhỏ hơn hoặc bằng số lượng từ đã thanh toán."
+          "en": "The edited content's word count is within the selected and paid range.",
+          "vi": "Số từ của nội dung sau chỉnh sửa nằm trong khoảng đã chọn và thanh toán."
         },
         "then": {
-          "en": "The system allows regeneration to continue if the other conditions are valid.",
-          "vi": "Hệ thống cho phép tiếp tục Tạo lại nếu các điều kiện khác hợp lệ."
+          "en": "The system allows regeneration to continue when payment is successful, the request is made during Custom Card creation rather than from History, and both the daily and source flower design limits are satisfied.",
+          "vi": "Hệ thống cho phép tiếp tục Tạo lại khi thanh toán thành công, yêu cầu được thực hiện trong lúc tạo Thiệp Custom thay vì từ History, và cả giới hạn ngày lẫn giới hạn của mẫu hoa nguồn đều được đáp ứng."
         },
         "and": []
       },
@@ -733,8 +741,8 @@ const requirementStories = [
           "vi": "Khách hàng chỉnh sửa Nội dung thiệp trước khi Tạo lại."
         },
         "when": {
-          "en": "The edited content has a word count exceeding the paid word count.",
-          "vi": "Nội dung sau chỉnh sửa có số lượng từ vượt quá số lượng từ đã thanh toán."
+          "en": "The edited content's word count is outside the selected and paid range.",
+          "vi": "Số từ của nội dung sau chỉnh sửa nằm ngoài khoảng đã chọn và thanh toán."
         },
         "then": {
           "en": "The system does not create an AI Job.",
@@ -966,13 +974,13 @@ const requirementStories = [
           "vi": "Admin chọn trạng thái Active và lưu."
         },
         "then": {
-          "en": "The system creates a new configuration in Core Database.",
-          "vi": "Hệ thống tạo cấu hình mới trong Core Database."
+          "en": "The system creates a new Active configuration.",
+          "vi": "Hệ thống tạo cấu hình mới ở trạng thái Active."
         },
         "and": [
           {
-            "en": "The configuration has `isDelete = false`.",
-            "vi": "Cấu hình có `isDelete = false`."
+            "en": "The configuration is not soft-deleted.",
+            "vi": "Cấu hình chưa bị xóa mềm."
           },
           {
             "en": "The system displays a successful creation message.",
@@ -996,8 +1004,8 @@ const requirementStories = [
         },
         "and": [
           {
-            "en": "The configuration has `isDelete = false`.",
-            "vi": "Cấu hình có `isDelete = false`."
+            "en": "The configuration is not soft-deleted.",
+            "vi": "Cấu hình chưa bị xóa mềm."
           },
           {
             "en": "The configuration is not used to determine the surcharge for new Calligraphy cards.",
@@ -1021,16 +1029,16 @@ const requirementStories = [
         },
         "and": [
           {
-            "en": "The system displays an appropriate error.",
-            "vi": "Hệ thống hiển thị lỗi phù hợp."
+            "en": "The system indicates that the starting word count exceeds the ending word count.",
+            "vi": "Hệ thống cho biết số từ bắt đầu lớn hơn số từ kết thúc."
           }
         ]
       },
       {
         "id": "AC-004",
         "given": {
-          "en": "An Active configuration with `isDelete = false` already exists.",
-          "vi": "Đã tồn tại một cấu hình Active có `isDelete = false`."
+          "en": "An Active configuration that has not been soft-deleted already exists.",
+          "vi": "Đã tồn tại một cấu hình Active chưa bị xóa mềm."
         },
         "when": {
           "en": "The Admin creates a new Active configuration with an overlapping word-count range.",
@@ -1067,8 +1075,8 @@ const requirementStories = [
         },
         "and": [
           {
-            "en": "The system displays an appropriate error.",
-            "vi": "Hệ thống hiển thị lỗi phù hợp."
+            "en": "The system indicates that the surcharge value is invalid or negative.",
+            "vi": "Hệ thống cho biết giá phụ phí không hợp lệ hoặc bị âm."
           }
         ]
       }
@@ -1104,22 +1112,18 @@ const requirementStories = [
       {
         "id": "AC-002",
         "given": {
-          "en": "The customer selected a Mockup while it was Active.",
-          "vi": "Khách hàng đã chọn một Mockup khi Mockup còn Hoạt động."
+          "en": "The customer selected a Mockup while it was Active, and it became Inactive before the request was completed.",
+          "vi": "Khách hàng đã chọn Mockup khi còn Hoạt động và Mockup chuyển sang Không hoạt động trước khi yêu cầu hoàn thành."
         },
         "when": {
           "en": "The customer selects “Complete”.",
           "vi": "Khách hàng chọn “Hoàn thành”."
         },
         "then": {
-          "en": "The system must recheck the Mockup status from Core Database.",
-          "vi": "Hệ thống phải kiểm tra lại trạng thái Mockup từ Core Database."
+          "en": "The system must recheck the Mockup status.",
+          "vi": "Hệ thống phải kiểm tra lại trạng thái Mockup."
         },
         "and": [
-          {
-            "en": "The Mockup was switched to Inactive before the customer completed the request.",
-            "vi": "Mockup được chuyển sang Không hoạt động trước khi khách hàng hoàn thành yêu cầu."
-          },
           {
             "en": "A request must not be created with the Inactive Mockup.",
             "vi": "Không được tạo yêu cầu với Mockup đã Không hoạt động."
@@ -1150,8 +1154,8 @@ const requirementStories = [
             "vi": "Không được thay đổi trạng thái Mockup."
           },
           {
-            "en": "The system must display an appropriate message.",
-            "vi": "Hệ thống phải hiển thị thông báo phù hợp."
+            "en": "The system must indicate that the user lacks Mockup management permission.",
+            "vi": "Hệ thống phải cho biết người dùng không có quyền quản lý Mockup."
           }
         ]
       },
@@ -1199,17 +1203,35 @@ function renderRequirements() {
   if (!root) return;
   const localized = value => '<span data-text-vi="' + escapeHtml(value.vi) + '">' + escapeHtml(value.en) + '</span>';
   const clause = (label, value) => '<li><strong>' + label + '</strong>' + localized(value) + '</li>';
+  const relatedRules = {
+    'AI-US-001': ['BR-01', 'BR-02', 'BR-03'],
+    'AI-US-002': ['BR-04', 'BR-05', 'BR-06', 'BR-07', 'BR-08'],
+    'CARD-US-001': ['BR-051', 'BR-052', 'BR-053', 'BR-054'],
+    'CARD-US-003': ['BR-044', 'BR-048', 'BR-272']
+  };
+  const ruleTargets = new Map([...document.querySelectorAll('tr[id^="rule-br-"]')]
+    .map(row => [row.querySelector('th').textContent.trim(), row.id]));
+  const rulesFor = story => {
+    const links = (relatedRules[story.id] || []).filter(id => ruleTargets.has(id)).map(id =>
+      '<a href="#' + ruleTargets.get(id) + '">' + id + '</a>');
+    return links.length ? '<p class="related-rules"><span data-text-vi="Quy tắc liên quan">Related business rules</span> · ' + links.join(' · ') + '</p>' : '';
+  };
+  const analysisNote = story => story.id === 'AI-US-002'
+    ? '<p class="related-rules"><span data-text-vi="Độ tương đồng của ảnh là kỳ vọng định tính. AC hiện kiểm tra đầu vào và tính chất minh họa.">Image similarity is a qualitative expectation. The AC checks the input and the illustrative nature of the result.</span></p>'
+    : '';
   const renderStory = story => {
     const panelId = story.id + "-criteria";
     const criteria = story.acceptanceCriteria.map(ac => {
       const clauses = clause('Given', ac.given) + clause('When', ac.when) + clause('Then', ac.then)
         + ac.and.map(value => clause('And', value)).join('');
-      return '<li class="acceptance-criterion"><h5><code>' + escapeHtml(ac.id) + '</code>'
+      return '<li class="acceptance-criterion" id="' + escapeHtml(story.id + '-' + ac.id) + '"><h5><code>' + escapeHtml(ac.id) + '</code>'
         + (ac.title ? localized(ac.title) : '') + '</h5><ul class="scenario-clauses">' + clauses + '</ul></li>';
     }).join('');
     return '<article class="requirement-card"><div class="requirement-card-heading"><code class="requirement-id">'
       + escapeHtml(story.id) + '</code><h4 class="requirement-title">' + localized(story.title) + '</h4></div>'
       + '<p class="requirement-statement">' + localized(story.statement) + '</p>'
+      + rulesFor(story)
+      + analysisNote(story)
       + '<button class="requirement-trigger" type="button" aria-expanded="false" aria-controls="' + panelId + '">'
       + '<span>Acceptance Criteria</span><span class="criteria-count">' + story.acceptanceCriteria.length + '</span>'
       + '<span class="requirement-icon" aria-hidden="true">+</span></button>'
@@ -1228,6 +1250,28 @@ function renderRequirements() {
       document.getElementById(trigger.getAttribute('aria-controls')).hidden = expanded;
     });
   });
+}
+
+function initializeRequirementLinks() {
+  const reveal = hash => {
+    if (!/^#(?:rule-br-|(?:AI|CARD|ADM)-US-)/.test(hash)) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const panel = target.closest('[role="tabpanel"]');
+    if (panel?.hidden) {
+      document.getElementById(panel.getAttribute('aria-labelledby'))?.click();
+    }
+    const disclosure = target.closest('.requirement-panel');
+    if (disclosure?.hidden) {
+      document.querySelector('[aria-controls="' + disclosure.id + '"]')?.click();
+    }
+  };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) reveal(link.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => reveal(window.location?.hash || ''));
+  reveal(window.location?.hash || '');
 }
 
 function initializeContents() {
@@ -1304,6 +1348,10 @@ function updateReadingState() {
   document.querySelectorAll('[data-section]').forEach((section) => {
     if (section.getBoundingClientRect().top <= 150) current = section.id;
   });
+  if (distance > 0 && window.scrollY >= distance - 2) {
+    const sections = document.querySelectorAll('[data-section]');
+    current = sections[sections.length - 1]?.id || current;
+  }
   document.querySelectorAll('.section-nav a').forEach((link) => {
     const active = link.getAttribute('href') === `#${current}`;
     link.classList.toggle('active', active);
@@ -1358,6 +1406,7 @@ initializeWorkstreamTabs('#problem');
 initializeWorkstreamTabs('#analysis');
 initializeWorkstreamTabs('#requirements');
 initializeWorkstreamTabs('#solution');
+initializeRequirementLinks();
 updateReadingState();
 window.addEventListener('scroll', updateReadingState, { passive: true });
 window.addEventListener('resize', updateReadingState);

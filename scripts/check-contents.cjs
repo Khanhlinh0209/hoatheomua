@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
     await page.locator('[data-language="vi"]').click();
     await page.evaluate(() => document.fonts.ready);
     const links = page.locator('#toc-links a');
-    assert.equal(await links.count(), 5);
+    assert.equal(await links.count(), 6);
     assert.match(await links.first().textContent(), /Tổng quan & Vai trò/);
     await page.locator('.hero-explore').click();
     assert.equal(new URL(page.url()).hash, '#contents');
@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
     assert(desktopNav.x + desktopNav.width <= overview.x, 'Contents must sit to the left of the article');
     await page.screenshot({ path: '.qa/contents-desktop.png' });
 
-    for (const section of ['analysis', 'requirements', 'solution']) {
+    for (const section of ['analysis', 'requirements', 'solution', 'summary']) {
       await page.evaluate((id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), section);
       await page.waitForFunction((id) => document.querySelector('.toc-sidebar [aria-current="location"]')?.getAttribute('href') === `#${id}`, section);
       assert((await page.locator('.toc-sidebar').boundingBox()).y >= 23, 'Contents must remain pinned while reading');
@@ -56,7 +56,7 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.toc-toggle > span').first().textContent(), 'Contents');
     assert.match(await links.first().textContent(), /Overview & Role/);
     assert.equal(errors.length, 0, errors.join('\n'));
-    console.log('Contents: immediate hero jump, 5 links, desktop sticky position, active section, mobile toggle/close/Escape, EN/VI, and responsive widths passed.');
+    console.log('Contents: immediate hero jump, 6 links, desktop sticky position, active section, mobile toggle/close/Escape, EN/VI, and responsive widths passed.');
   } finally {
     await browser.close();
   }
