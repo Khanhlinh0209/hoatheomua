@@ -373,6 +373,7 @@ html[lang] .experience-hero .hero-subtitle {
   transition: background .2s ease, color .2s ease;
 }
 .toc-sidebar .nav-track a span { color: var(--ai-accent); font-size: .64rem; padding-top: .1rem; margin: 0; }
+.toc-sidebar .nav-label { font: inherit; }
 .toc-sidebar .nav-track a:hover { background: rgba(112,143,123,.08); color: var(--ink); }
 .toc-sidebar .nav-track a.active { background: var(--ai-soft); color: var(--ink); border-left-color: var(--ai-accent); }
 .toc-toggle { display: none; }

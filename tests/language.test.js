@@ -129,6 +129,14 @@ test('Vietnamese BACCM definitions retain accents without encoding replacements'
   }
 });
 
+test('project summary translates even without its dictionary entry', () => {
+  const { document, window, context } = loadPortfolio();
+  vm.runInContext("delete vietnameseTranslations['Project Summary']", context);
+  document.querySelector('[data-language="vi"]').dispatchEvent(new window.Event('click'));
+  assert.equal(document.querySelector('#summary-title').textContent, 'Tổng kết dự án');
+  assert.match(document.querySelector('a[href="#summary"]').textContent, /Tổng kết dự án/);
+});
+
 test('all reader-facing English text has a Vietnamese translation', () => {
   const { context } = loadPortfolio();
   const missing = vm.runInContext(`(() => {
